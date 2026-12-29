@@ -1,13 +1,13 @@
 # Weekly intelligence refresh
 
-**Status: no scheduled research is running.** The local LangGraph tracker can manually fetch one source linked in the tracker or starting dataset, subject to robots.txt, and propose findings through the review queue. It analyzes only the first 8,000 characters and does not discover new sources automatically. The review queue, duplicate matching, quote check and protection of manual edits exist in the app today. The scheduled collection step does not.
+**Status: local scheduled research is available.** While the backend runs, every two hours the crawler searches through local SearXNG, crawls known public sources and relevant same-host links one level deep, and sends findings to the review queue. The crawler uses Scrapy's link extractor, checks robots.txt, limits fetches by host and does not follow redirects. It analyzes only the first 8,000 characters of each page. Start Docker/SearXNG and Ollama as described in the README. No run occurs while the backend is stopped.
 
 ## Weekly cycle
 
 | Step | What happens | Who or what | Exists today |
 |---|---|---|---|
-| 1. Collect | Open the source list and search for new items | Scheduled Claude run | No |
-| 2. Extract | Turn each page into candidate records, with one exact supporting quote | AI | Yes, for pasted text |
+| 1. Collect | Search public sources and follow relevant same-host links | Scheduled local crawler | Yes |
+| 2. Extract | Turn each page into candidate records, with one exact supporting quote | Local AI | Yes |
 | 3. Check the quote | If the quote is not in the page text, mark the finding "Unverified information" | Code | Yes |
 | 4. Match | Compare the institution and link with existing records. Result: new, change or duplicate | Code | Yes |
 | 5. Classify | Suggest evidence class, stage, service fit and next step | AI | Yes |
@@ -52,7 +52,7 @@ EventBridge Scheduler (weekly)
        fetch pages -> S3 (raw copy, date, hash)
        skip pages whose hash has not changed
        extract with Claude (Amazon Bedrock or the Claude API)
-       check quotes, match records (app/js/model.js)
+       check quotes, match records (Legacy/app/js/model.js)
        write proposals -> DynamoDB
        notify the reviewer
 ```

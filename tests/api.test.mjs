@@ -1,5 +1,5 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import { readFileSync } from 'node:fs';
-import { handle, roleOf } from '../api/core.mjs';
+import { handle, roleOf } from '../Legacy/api/core.mjs';
 const memory = () => { const m = new Map(), k = (c, i) => `${c}/${i}`; return { m, list: async c => [...m].filter(([x]) => x.startsWith(c + '/')).map(([, r]) => structuredClone(r)), get: async (c, i) => structuredClone(m.get(k(c, i)) || null), put: async (c, i, r, v) => { if ((m.get(k(c, i))?.version || 0) !== v) throw { conflict: true }; m.set(k(c, i), structuredClone({ ...r, id: i, version: v + 1 })); } }; };
 const U = role => ({ id: 'u-' + role, name: role, role }), dev = { institution: 'Test College', country: 'Canada', evidence: 'Potential lead' };
 const opp = { title: 'Idea', institution: 'Test College', stage: 'Identified', value: null, booking: null, probability: null };

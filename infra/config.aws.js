@@ -1,4 +1,4 @@
-// Use this in place of app/js/config.js on AWS. Fill the two values from the stack outputs. Neither is a secret.
+// Legacy AWS configuration for Legacy/app/js/config.js. Fill the two values from the stack outputs. Neither is a secret.
 // Sign-in uses the Cognito hosted page with the authorization code flow and PKCE. Tokens stay in session storage.
 const domain = 'https://REPLACE_WITH_UserPoolDomain', client = 'REPLACE_WITH_ClientId';
 const home = location.origin + '/', K = 'radar-token';

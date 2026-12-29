@@ -26,7 +26,7 @@ Corporate identity provider (SSO + MFA) -> Cognito
 | Requirement | How it is met | In the template |
 |---|---|---|
 | Corporate SSO and MFA | SAML to Cognito, with MFA at the provider | Yes, needs your provider's metadata |
-| Role-based access | Groups checked in `api/core.mjs` | Yes |
+| Role-based access | Groups checked in `Legacy/api/core.mjs` | Yes |
 | Encryption at rest | Customer-managed KMS key on DynamoDB. S3 default encryption for app files | Yes |
 | Encryption in transit | TLS from browser to CloudFront and on to each service | Yes |
 | Audit trail | Server-written history on each record, plus API logs kept for one year | Yes |
@@ -46,7 +46,7 @@ The previous deployment instructions have been withdrawn. Before deploying the n
 
 ## Work left for engineering
 
-- **AI.** `app/js/ai.js` calls Claude through Claude hosting. Add an API route that calls Claude from the server, and point `sample` at it. Until then, those buttons stay unavailable on AWS.
+- **AI.** `Legacy/app/js/ai.js` calls Claude through Claude hosting. Add an API route that calls Claude from the server, and point `sample` at it. Until then, those buttons stay unavailable on AWS.
 - **Names.** Imported history carries Claude user ids and will show "A team member". The API returns ids, not names, for other users. Add a small profile lookup.
 - **Security headers.** Add a content security policy once the final font source is decided. Google Fonts is used today.
 - **Pipeline.** Add CI that runs `npm test` and deploys to dev, then staging, then prod with approval.

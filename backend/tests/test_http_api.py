@@ -1,22 +1,32 @@
 import os
 import unittest
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import AsyncMock, patch
 from uuid import uuid4
 
 from fastapi.testclient import TestClient
 
+from backend.auth import password_hash
 from backend.main import create_app
 from backend.run import main as run_backend
 
 
 class LocalBackendHTTPTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.password = password_hash("test-password")
+
     def setUp(self):
+        environment = patch.dict(os.environ, {"RADAR_ADMIN_PASSWORD_HASH": self.password})
+        environment.start()
+        self.addCleanup(environment.stop)
         self.database = Path(__file__).resolve().parent / f".http-test-{uuid4().hex}.sqlite"
         self.addCleanup(self.remove_database)
         self.client = TestClient(create_app(self.database), base_url="http://127.0.0.1:8000")
         self.client_open = True
         self.client.__enter__()
+        self.client.headers["origin"] = "http://127.0.0.1:8000"
+        self.assertEqual(self.client.post("/api/auth/login", json={"username": "admin", "password": "test-password"}).status_code, 200)
         self.addCleanup(self.close_client)
 
     def remove_database(self):
@@ -73,7 +83,7 @@ class LocalBackendHTTPTests(unittest.TestCase):
             },
         )
         self.assertEqual(created.status_code, 201)
-        self.assertEqual(created.json()["createdBy"], "local")
+        self.assertEqual(created.json()["createdBy"], "admin")
         original_created_at = created.json()["createdAt"]
         self.assertIn("created", [entry["action"] for entry in created.json()["history"].values()])
 
@@ -93,7 +103,7 @@ class LocalBackendHTTPTests(unittest.TestCase):
         self.assertEqual(updated.status_code, 200)
         self.assertEqual(updated.json()["createdAt"], original_created_at)
         review = next(entry for entry in updated.json()["history"].values() if entry["action"] == "reviewed")
-        self.assertEqual(review["by"], "local")
+        self.assertEqual(review["by"], "admin")
         self.assertEqual(review["note"], "Checked the source")
         self.assertEqual(review["changes"]["summary"], {"from": "blank", "to": "Updated from evidence"})
 
@@ -150,6 +160,8 @@ class LocalBackendHTTPTests(unittest.TestCase):
         with TestClient(
             create_app(self.database), base_url="http://127.0.0.1:8000"
         ) as restarted:
+            restarted.headers["origin"] = "http://127.0.0.1:8000"
+            self.assertEqual(restarted.post("/api/auth/login", json={"username": "admin", "password": "test-password"}).status_code, 200)
             response = restarted.get("/api/opportunities/persisted-opp")
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json()["title"], "Persisted")
@@ -176,6 +188,32 @@ class LocalBackendHTTPTests(unittest.TestCase):
         with patch.dict(os.environ, {}, clear=True), patch("backend.run.uvicorn.run") as run:
             run_backend()
         run.assert_called_once_with("backend.main:app", host="127.0.0.1", port=8500)
+
+    def test_signin_protects_api_and_logout_revokes_session(self):
+        old_cookie = self.client.cookies.get("radar_session")
+        self.assertEqual(self.client.post("/api/auth/logout").status_code, 200)
+        for path in ("/api/me", "/api/developments", "/api/crawler", "/api/governance"):
+            self.assertEqual(self.client.get(path).status_code, 401)
+        self.assertEqual(self.client.post("/api/agents/dashboard", json={}).status_code, 401)
+        self.assertEqual(self.client.post("/api/import", json={}).status_code, 401)
+        self.client.cookies.set("radar_session", old_cookie)
+        self.assertEqual(self.client.get("/api/me").status_code, 401)
+        wrong = self.client.post("/api/auth/login", json={"username": "admin", "password": "wrong"})
+        self.assertEqual(wrong.status_code, 401)
+        self.assertEqual(self.client.get("/api/me").status_code, 401)
+
+    def test_mutation_requires_same_origin_even_with_session(self):
+        response = self.client.post("/api/auth/logout", headers={"origin": ""})
+        self.assertEqual(response.status_code, 403)
+        self.assertEqual(self.client.get("/api/me").status_code, 200)
+
+    def test_crawler_status_and_manual_start(self):
+        response = self.client.get("/api/crawler")
+        self.assertEqual(response.json(), {"intervalHours": 2, "lastRun": None})
+        with patch("backend.main.run_crawl", new_callable=AsyncMock) as crawl:
+            response = self.client.post("/api/crawler")
+            self.assertEqual(response.status_code, 202)
+            crawl.assert_called_once()
 
 
 if __name__ == "__main__":

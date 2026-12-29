@@ -98,6 +98,12 @@ class AgentTests(unittest.TestCase):
         self.assertEqual(result["findings"][0]["institution"], "Test")
         self.assertEqual(result["usage"], {"model": "sample:v1", "inputTokens": 40, "outputTokens": 12})
 
+    def test_extract_reports_truncated_model_output(self):
+        response = {"response": '{"findings":[', "done_reason": "length"}
+        with patch("agents.common.urllib.request.urlopen", return_value=BytesIO(json.dumps(response).encode())):
+            with self.assertRaisesRegex(ValueError, "exceeded the output limit"):
+                extract("Public text", "https://example.edu/source", "")
+
 
 if __name__ == "__main__":
     unittest.main()

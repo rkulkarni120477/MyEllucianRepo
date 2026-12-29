@@ -16,8 +16,11 @@ from pathlib import Path
 from typing import Any, Callable
 from urllib.parse import unquote
 
+import jwt
 from fastapi import FastAPI, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, RedirectResponse
+
+from backend.auth import Auth, FLOW_COOKIE, FLOW_SECONDS, SESSION_COOKIE, SESSION_SECONDS
 
 logger = logging.getLogger(__name__)
 
@@ -121,13 +124,26 @@ class SQLiteStore:
                       input_tokens INTEGER, output_tokens INTEGER,
                       mode TEXT NOT NULL DEFAULT 'request'
                     );
+                    CREATE TABLE IF NOT EXISTS crawl_runs (
+                      id INTEGER PRIMARY KEY, started_at TEXT NOT NULL, finished_at TEXT,
+                      status TEXT NOT NULL, pages INTEGER NOT NULL DEFAULT 0,
+                      queued INTEGER NOT NULL DEFAULT 0, errors TEXT NOT NULL DEFAULT '[]'
+                    );
+                    CREATE UNIQUE INDEX IF NOT EXISTS one_running_crawl ON crawl_runs(status)
+                      WHERE status = 'running';
                     """
                 )
                 columns = {row["name"] for row in db.execute("PRAGMA table_info(agent_runs)")}
                 if "mode" not in columns:
                     db.execute("ALTER TABLE agent_runs ADD COLUMN mode TEXT NOT NULL DEFAULT 'request'")
+                if "crawl_run_id" not in columns:
+                    db.execute("ALTER TABLE agent_runs ADD COLUMN crawl_run_id INTEGER")
                 db.execute(
                     "UPDATE agent_runs SET status = 'interrupted', finished_at = ? WHERE status = 'running'",
+                    (_iso(_now()),),
+                )
+                db.execute(
+                    "UPDATE crawl_runs SET status = 'interrupted', finished_at = ? WHERE status = 'running'",
                     (_iso(_now()),),
                 )
                 db.commit()
@@ -392,12 +408,27 @@ async def handle_api(
 ) -> tuple[int, Any]:
     coll = parts[1] if len(parts) > 1 else None
     record_id = parts[2] if len(parts) > 2 else None
-    user = {"id": "local", "name": "Local user", "role": "administrator"}
+    user = request.state.user
     rank = RANK[user["role"]]
     if coll == "me" and method == "GET":
         return 200, {"id": user["id"], "name": user["name"], "canWrite": True, "isAdmin": True}
     if coll == "governance" and len(parts) == 2 and method == "GET":
         return 200, await governance(store)
+    if coll == "crawler" and len(parts) == 2:
+        if method == "GET":
+            latest = store.query_one(
+                "SELECT id, started_at, finished_at, status, pages, queued, errors "
+                "FROM crawl_runs ORDER BY id DESC LIMIT 1"
+            )
+            if latest:
+                latest["errors"] = json.loads(latest["errors"])
+            return 200, {"intervalHours": 2, "lastRun": latest or None}
+        if method == "POST":
+            if request.app.state.crawl_task and not request.app.state.crawl_task.done():
+                return _error(409, "Research is already running.")
+            request.app.state.crawl_task = asyncio.create_task(run_crawl(store))
+            return 202, {"message": "Research started."}
+        return _error(405, "Method not allowed.")
     if coll == "import" and len(parts) == 2 and method == "POST":
         try:
             return 200, import_missing(body, store)
@@ -743,6 +774,59 @@ async def _read_body(request: Request, limit: int = 200_000) -> Any:
     return json.loads(chunks.decode("utf-8"), parse_constant=_parse_constant) if chunks else {}
 
 
+async def run_crawl(store: SQLiteStore) -> None:
+    try:
+        run_id = store.execute(
+            "INSERT INTO crawl_runs (started_at, status) VALUES (?, 'running')", (_iso(_now()),)
+        ).lastrowid
+    except sqlite3.IntegrityError:
+        logger.warning("Scheduled research skipped: another crawl is already running")
+        return
+    process = None
+    try:
+        process = await asyncio.create_subprocess_exec(
+            os.environ.get("RADAR_PYTHON") or sys.executable, "-m", "agents.crawler",
+            str(store.path), str(run_id), cwd=BACKEND_ROOT,
+            stdout=asyncio.subprocess.DEVNULL, stderr=asyncio.subprocess.PIPE,
+        )
+        _, stderr = await process.communicate()
+        if process.returncode:
+            message = stderr.decode("utf-8", errors="replace").strip()[-2000:] or f"Crawler exited with code {process.returncode}."
+            logger.error("Crawler failed: %s", message)
+            store.execute(
+                "UPDATE crawl_runs SET status='failed', finished_at=?, errors=? WHERE id=? AND status='running'",
+                (_iso(_now()), json.dumps([message]), run_id),
+            )
+    except asyncio.CancelledError:
+        if process and process.returncode is None:
+            process.kill()
+            await process.wait()
+        store.execute(
+            "UPDATE crawl_runs SET status='interrupted', finished_at=? WHERE id=? AND status='running'",
+            (_iso(_now()), run_id),
+        )
+        raise
+    except Exception as error:
+        logger.exception("Could not start crawler")
+        store.execute(
+            "UPDATE crawl_runs SET status='failed', finished_at=?, errors=? WHERE id=? AND status='running'",
+            (_iso(_now()), json.dumps([str(error)]), run_id),
+        )
+    finally:
+        store.execute(
+            "UPDATE agent_runs SET status='interrupted', finished_at=? WHERE crawl_run_id=? AND status='running'",
+            (_iso(_now()), run_id),
+        )
+
+
+async def schedule_crawls(application: FastAPI) -> None:
+    while True:
+        await asyncio.sleep(2 * 60 * 60)
+        task = application.state.crawl_task
+        if task is None or task.done():
+            application.state.crawl_task = asyncio.create_task(run_crawl(application.state.store))
+
+
 def create_app(database_path: Path | str | None = None) -> FastAPI:
     @asynccontextmanager
     async def lifespan(application: FastAPI):
@@ -750,9 +834,17 @@ def create_app(database_path: Path | str | None = None) -> FastAPI:
         store = SQLiteStore(path)
         store.initialize()
         application.state.store = store
+        application.state.auth = Auth()
+        application.state.crawl_task = None
+        scheduler = asyncio.create_task(schedule_crawls(application))
         try:
             yield
         finally:
+            scheduler.cancel()
+            await asyncio.gather(scheduler, return_exceptions=True)
+            if application.state.crawl_task and not application.state.crawl_task.done():
+                application.state.crawl_task.cancel()
+                await asyncio.gather(application.state.crawl_task, return_exceptions=True)
             store.close()
 
     application = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
@@ -765,6 +857,8 @@ def create_app(database_path: Path | str | None = None) -> FastAPI:
         origin = request.headers.get("origin")
         if origin and origin != f"http://{host}":
             return JSONResponse({"error": "Cross-origin access is not allowed."}, status_code=403)
+        if request.method not in ("GET", "HEAD", "OPTIONS") and origin != f"http://{host}":
+            return JSONResponse({"error": "A same-origin request is required."}, status_code=403)
         try:
             return await call_next(request)
         except FileNotFoundError:
@@ -780,9 +874,68 @@ def create_app(database_path: Path | str | None = None) -> FastAPI:
             logger.exception("Local server error")
             return JSONResponse({"error": "Local server error."}, status_code=500)
 
+    @application.get("/api/auth/config")
+    async def auth_config(request: Request):
+        auth = request.app.state.auth
+        return JSONResponse({"sso": auth.sso_enabled, "manual": bool(auth.password)}, headers={"cache-control": "no-store"})
+
+    @application.post("/api/auth/login")
+    async def auth_login(request: Request):
+        body = await _read_body(request, 4096)
+        if not isinstance(body, dict):
+            return JSONResponse({"error": "Invalid sign-in request."}, status_code=400)
+        auth = request.app.state.auth
+        try:
+            user = await asyncio.to_thread(auth.manual_login, body.get("username"), body.get("password"))
+        except PermissionError as error:
+            return JSONResponse({"error": str(error)}, status_code=429)
+        if not user:
+            return JSONResponse({"error": "Invalid username or password."}, status_code=401)
+        response = JSONResponse({"ok": True}, headers={"cache-control": "no-store"})
+        response.set_cookie(SESSION_COOKIE, auth.create_session(user), max_age=SESSION_SECONDS,
+                            httponly=True, samesite="strict", path="/")
+        return response
+
+    @application.post("/api/auth/logout")
+    async def auth_logout(request: Request):
+        request.app.state.auth.logout(request.cookies.get(SESSION_COOKIE))
+        response = JSONResponse({"ok": True}, headers={"cache-control": "no-store"})
+        response.delete_cookie(SESSION_COOKIE, path="/", httponly=True, samesite="strict")
+        return response
+
+    @application.get("/api/auth/sso")
+    async def auth_sso(request: Request):
+        auth = request.app.state.auth
+        if not auth.sso_enabled:
+            return JSONResponse({"error": "Microsoft Entra sign-in is not configured."}, status_code=503)
+        uri = f"http://{request.headers['host']}/api/auth/callback"
+        token, location = await asyncio.to_thread(auth.begin_sso, uri)
+        response = RedirectResponse(location, status_code=303, headers={"cache-control": "no-store"})
+        response.set_cookie(FLOW_COOKIE, token, max_age=FLOW_SECONDS, httponly=True, samesite="lax", path="/api/auth")
+        return response
+
+    @application.get("/api/auth/callback")
+    async def auth_callback(request: Request):
+        auth = request.app.state.auth
+        try:
+            user = await asyncio.to_thread(auth.finish_sso, request.cookies.get(FLOW_COOKIE), dict(request.query_params))
+        except (ValueError, jwt.PyJWTError):
+            logger.warning("Microsoft Entra sign-in failed.", exc_info=True)
+            response = RedirectResponse("/?signin=failed", status_code=303)
+        else:
+            response = RedirectResponse("/", status_code=303)
+            response.set_cookie(SESSION_COOKIE, auth.create_session(user), max_age=SESSION_SECONDS,
+                                httponly=True, samesite="strict", path="/")
+        response.delete_cookie(FLOW_COOKIE, path="/api/auth", httponly=True, samesite="lax")
+        response.headers["cache-control"] = "no-store"
+        return response
+
     @application.api_route("/{path:path}", methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS", "HEAD"])
     async def dispatch(request: Request, path: str):
         if path == "api" or path.startswith("api/"):
+            request.state.user = request.app.state.auth.user(request.cookies.get(SESSION_COOKIE))
+            if not request.state.user:
+                return JSONResponse({"error": "Sign-in required."}, status_code=401, headers={"cache-control": "no-store"})
             parts = [unquote(part) for part in path.split("/") if part]
             if len(parts) > 3:
                 return JSONResponse({"error": "Not found."}, status_code=404, headers={"cache-control": "no-store"})

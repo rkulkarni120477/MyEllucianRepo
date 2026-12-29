@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "test": "node --test tests/model.test.mjs tests/api.test.mjs && npm --prefix frontend test && python -m unittest discover -s backend/tests && npm run test:agents",
-    "test:agents": "cd backend && python -m unittest discover -s agents -p test_agents.py",
+    "test:agents": "cd backend && python -m unittest discover -s agents -p test_*.py",
     "seed": "node data/build-seed.mjs",
     "dev": "npm --prefix frontend run dev",
     "dev:backend": "python -m backend.run",

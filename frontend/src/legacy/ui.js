@@ -116,7 +116,10 @@ function render(force) {
   VIEWS[v].update(); labelCells($('#main'));
   if (v !== 'governance') { clearTimeout(governanceTimer); governanceTimer = null; }
   scheduleAgent(v, entered);
-  if (v === 'tracker' && CONFIG.agents) loadSources();
+  if (v === 'tracker' && CONFIG.agents) {
+    loadSources();
+    if (!crawlFetching && (entered || force || !crawlTimer)) loadCrawlStatus();
+  }
 }
 const bars = (rows, attr) => { const max = Math.max(...rows.map(r => r.n), 1); return rows.length ? rows.map(r => html`<button class="bar" data-${new Raw(attr)}="${r.key}" title="${r.key}: ${r.n}. Select to see the records."><span>${r.key}</span><i style="width:${r.n / max * 100}%"></i><em>${r.n}</em></button>`) : html`<p class="empty">Nothing recorded yet.</p>`; };
 
@@ -160,7 +163,7 @@ function trackerShell() {
   const f = S.dev;
   return html`<div class="head"><div><h1>Market tracker</h1><p>What public sources say about each institution. A confirmed migration here is not an Academian opportunity until someone creates one.</p>${agentStatusShell()}</div><div class="acts"><button data-act="csv-dev">Export CSV</button><button class="pri" data-act="new-dev" data-w>Add development</button></div></div>
   <section data-w><h2>Try a sample institution</h2><p class="hint">Fictional examples only, including their sources and dates. Select one to populate an editable form; nothing is saved until you choose Save.</p><div class="acts">${SAMPLE_DEVELOPMENTS.map((s, i) => html`<button data-sample="${i}">${s.institution}</button>`)}</div></section>
-  ${CONFIG.agents ? html`<section><h2>Research a linked source</h2><p class="hint">Fetch one source linked in the tracker or starting dataset and send its public text to the local Ollama model. Findings require review before entering the tracker.</p><label for="research-source">Source</label><select id="research-source"><option value="">Loading sources…</option></select><button data-act="research" data-w>Research source</button><p id="research-status" class="hint" role="status"></p></section>` : ''}
+  ${CONFIG.agents ? html`<section><h2>Internet research</h2><p class="hint">Scheduled every two hours while the backend is running. Scrapy discovers links from public sources and local search results; findings require review before entering the tracker.</p><button data-act="crawl-now" data-w>Run research now</button><p id="crawl-status" class="hint" role="status">Loading research status…</p><h3>Research a linked source</h3><p class="hint">Fetch one linked source and send its public text to the local Ollama model.</p><label for="research-source">Source</label><select id="research-source"><option value="">Loading sources…</option></select><button data-act="research" data-w>Research source</button><p id="research-status" class="hint" role="status"></p></section>` : ''}
   <div class="filters" data-set="dev"><div><label for="t-q">Search</label><input id="t-q" data-f="q" type="search" value="${f.q || ''}" placeholder="Institution, state, technology…"></div>
   ${sel('t-country', 'Country', M.COUNTRIES, f.country)}${sel('t-product', 'Product', M.PRODUCTS, f.product)}${sel('t-area', 'Functional area', M.AREAS, f.area)}${sel('t-evidence', 'Evidence', M.EVIDENCE, f.evidence)}${sel('t-stage', 'Stage', M.STAGES, f.stage)}
   ${sel('t-category', 'Category', M.CATEGORIES, f.category)}${sel('t-type', 'Institution type', M.TYPES, f.type)}<div><label for="t-sort">Sort by</label><select id="t-sort" data-f="sort">${[['newest', 'Newest announcement'], ['updated', 'Recently updated'], ['institution', 'Institution name'], ['verified', 'Oldest verification']].map(([v, l]) => html`<option value="${v}" ${f.sort === v ? new Raw('selected') : ''}>${l}</option>`)}</select></div>
@@ -205,6 +208,36 @@ async function research(btn) {
     status.textContent = `Checked ${new Date().toLocaleString()}: ${added} findings queued; ${duplicates} duplicates skipped. Review findings in AI intake and review.`;
   } catch (e) { console.error(e); status.textContent = `Research failed: ${e.message}`; }
   finally { delete agentSignatures.dashboard; if (btn.isConnected) btn.disabled = false; }
+}
+let crawlTimer = null, crawlFetching = false;
+async function loadCrawlStatus() {
+  if (!$('#crawl-status') || view() !== 'tracker' || crawlFetching) return;
+  crawlFetching = true;
+  try {
+    const response = await fetch(`${CONFIG.apiBase}/crawler`);
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || `Request failed (${response.status}).`);
+    const run = data.lastRun;
+    const status = $('#crawl-status');
+    if (status) status.textContent = run ? `${run.status}: ${run.pages} pages checked, ${run.queued} findings queued. Started ${new Date(run.started_at).toLocaleString()}.${run.errors.length ? ` Issues: ${run.errors.join('; ')}` : ''}` : 'No research runs yet.';
+  } catch (e) {
+    console.error(e); const status = $('#crawl-status');
+    if (status) status.textContent = `Research status unavailable: ${e.message}`;
+  } finally {
+    crawlFetching = false;
+    clearTimeout(crawlTimer);
+    crawlTimer = view() === 'tracker' ? setTimeout(loadCrawlStatus, 10000) : null;
+  }
+}
+async function crawlNow(btn) {
+  btn.disabled = true;
+  try {
+    const response = await fetch(`${CONFIG.apiBase}/crawler`, { method: 'POST' });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || `Request failed (${response.status}).`);
+    await loadCrawlStatus();
+  } catch (e) { console.error(e); const status = $('#crawl-status'); if (status) status.textContent = `Could not start research: ${e.message}`; }
+  finally { if (btn.isConnected) btn.disabled = false; }
 }
 
 // ---------- opportunities ----------
@@ -284,7 +317,7 @@ function governanceView() {
         <div><dt>Total cost to date</dt><dd>Unavailable</dd></div><div><dt>First measured call</dt><dd>${usage.since ? stampDay(usage.since) : 'No measured calls yet'}</dd></div>
       </dl><p class="hint">Ollama runs locally; compute, energy and infrastructure costs are not measured. No billing integration is configured, so a total cannot be calculated. Usage before monitoring was enabled is not included.${usage.unmeteredRuns ? ` ${usage.unmeteredRuns} failed or unmetered agent runs are excluded from token totals.` : ''}</p>
       ${usage.models.length ? html`<h3>Tracked models</h3><ul class="list">${usage.models.map(m => html`<li>${m.model}<small>${m.calls} calls · ${m.inputTokens} input / ${m.outputTokens} output tokens · Cost unavailable</small></li>`)}</ul>` : ''}</section>
-      <section class="s12"><h2>Agents (${agents.length} configured, ${running} running)</h2><p class="hint">Agents run when their page loads or refreshes. Online research and AI extraction remain manual. Idle means no request is currently executing; it does not indicate service health.</p>
+      <section class="s12"><h2>Agents (${agents.length} configured, ${running} running)</h2><p class="hint">Page agents run when their page loads or refreshes. Internet research runs every two hours while the backend is running; its status appears in the market tracker. Idle means no request is currently executing; it does not indicate service health.</p>
       <div class="scroll"><table class="stack"><thead><tr><th>Agent</th><th>Current state</th><th>Last run</th><th>Last outcome</th></tr></thead><tbody>${agents.map(a => html`<tr><td>${names[a.name]}</td><td>${a.running ? `Running (${a.running})` : 'Idle'}</td><td>${a.lastRun ? stampDay(a.lastRun.started_at) : 'Not run yet'}</td><td>${a.lastRun ? `${a.lastRun.status} (${a.lastRun.mode === 'view' ? 'page refresh' : a.lastRun.mode})` : 'Not run yet'}</td></tr>`)}</tbody></table></div></section>
     </div>`);
     labelCells(out);
@@ -342,7 +375,7 @@ function guide() {
   return html`<div class="doc"><div class="head"><div><h1>Guide and data</h1></div></div>
   <div class="note"><p>Signed in as <b>${S.me.name || 'a viewer'}</b> with ${S.me.isAdmin ? 'administrator' : S.me.canWrite ? 'contributor' : 'viewer'} access. Data: ${S.store?.label || 'not connected'}.</p></div>
   <h2>How records are classified</h2><ul><li><b>Evidence</b> describes how well a market development is supported: confirmed, potential lead or unverified. A confirmed development must have a source link.</li><li><b>Lifecycle stage</b> describes Academian’s own opportunity. The two are set separately, and changing one never changes the other.</li><li>Only a person can create an opportunity, enter a value, set a probability or record a booking.</li></ul>
-  <h2>What updates itself</h2><ul><li>The dashboard, weekly review, recommended priorities and brief recalculate from saved records.</li><li>Recommended priorities follow fixed rules and always show the reason.</li><li>AI intake works on text you paste. It does not browse the web. There is no scheduled research running yet.</li><li>AI suggestions never touch owners, values, notes or any other opportunity field. If you edited a tracker field by hand, a later suggestion for it is left unticked.</li></ul>
+  <h2>What updates itself</h2><ul><li>The dashboard, weekly review, recommended priorities and brief recalculate from saved records.</li><li>Recommended priorities follow fixed rules and always show the reason.</li><li>Internet research runs every two hours while the backend is running. Findings enter the review queue; AI intake also accepts pasted text.</li><li>AI suggestions never touch owners, values, notes or any other opportunity field. If you edited a tracker field by hand, a later suggestion for it is left unticked.</li></ul>
   <h2>Access</h2><ul><li>The app is private to its owner until shared from the Share menu.</li><li>Viewers can read everything, including pipeline values. Contributors can add and edit. Editors and the owner can also restore a backup and publish changes to the app.</li></ul>
   <h2>Backup and transfer</h2><p>The backup holds every record with its full history, in the format the AWS version reads.</p><div class="acts"><button data-act="backup">Download backup (JSON)</button>${S.me.isAdmin ? html`<label class="btn" style="display:inline-flex;align-items:center;margin:0" for="g-file">Restore missing records<input id="g-file" type="file" accept="application/json,.json" style="position:absolute;opacity:0;width:1px;height:1px;min-height:0"></label>` : ''}${CONFIG.agents && S.me.isAdmin ? html`<button data-act="import-browser">Import previous browser data</button>` : ''}</div><p class="hint">Restoring adds records that are not here already. It never overwrites one.</p></div>`;
 }
@@ -456,6 +489,7 @@ const ACT = {
   'agent-refresh': () => scheduleAgent(view(), true),
   'governance-refresh': () => { clearTimeout(governanceTimer); governanceTimer = null; loadGovernance(); },
   research,
+  'crawl-now': crawlNow,
   'import-browser': b => guard(b, async () => {
     const raw = localStorage.getItem('radar');
     if (!raw) { toast('No previous browser data was found for this address.'); return; }

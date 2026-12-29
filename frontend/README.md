@@ -3,8 +3,8 @@
 The React app renders the original application shell. Its screens, navigation,
 forms and event handlers are still the existing imperative JavaScript in
 `src/legacy/`; they have not yet been rewritten as React components. The module
-loads after the shell mounts and owns those shell elements. The original `app/`
-is retained unchanged for the existing tests, AWS packaging and other legacy
+loads after the shell mounts and owns those shell elements. The original `Legacy/app/`
+is retained for the existing tests, AWS packaging and other legacy
 entrypoints; changes to one copy do not automatically update the other. The
 old AWS starter is retired and is not compatible with this frontend.
 

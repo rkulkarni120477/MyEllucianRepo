@@ -15,8 +15,8 @@ test('default database rename protects existing data', async t => {
     if (child && child.exitCode == null) { const done = once(child, 'exit'); child.kill(); await done; }
     await rm(dir, { recursive: true, force: true });
   });
-  for (const subdir of ['tests', 'api', join('app', 'js')]) await mkdir(join(dir, subdir), { recursive: true });
-  for (const file of ['package.json', join('tests', 'serve.mjs'), join('api', 'core.mjs'), join('app', 'js', 'model.js')]) {
+  for (const subdir of [join('Legacy', 'tests'), join('Legacy', 'api'), join('Legacy', 'app', 'js')]) await mkdir(join(dir, subdir), { recursive: true });
+  for (const file of ['package.json', join('Legacy', 'tests', 'serve.mjs'), join('Legacy', 'api', 'core.mjs'), join('Legacy', 'app', 'js', 'model.js')]) {
     await copyFile(file, join(dir, file));
   }
   const oldPath = join(dir, '.radar.sqlite'), newPath = join(dir, '.ellucian_radar.sqlite');
@@ -25,7 +25,7 @@ test('default database rename protects existing data', async t => {
   old.close();
   const env = { ...process.env, PORT: '0' };
   delete env.RADAR_DB;
-  const start = () => spawn(process.execPath, [join(dir, 'tests', 'serve.mjs')], { env, stdio: ['ignore', 'pipe', 'pipe'] });
+  const start = () => spawn(process.execPath, [join(dir, 'Legacy', 'tests', 'serve.mjs')], { env, stdio: ['ignore', 'pipe', 'pipe'] });
   child = start();
   let error = '';
   child.stderr.on('data', chunk => { error += chunk; });
@@ -52,7 +52,7 @@ test('local SQLite import preserves records and survives restart', async t => {
   const stop = async () => { if (child && child.exitCode == null) { const done = once(child, 'exit'); child.kill(); await done; } };
   t.after(async () => { await stop(); for (const suffix of ['', '-wal', '-shm']) await rm(db + suffix, { force: true }); await rmdir(dir); });
   const start = async () => {
-    child = spawn(process.execPath, ['tests/serve.mjs'], { env: { ...process.env, PORT: String(port), RADAR_DB: db }, stdio: ['ignore', 'pipe', 'pipe'] });
+    child = spawn(process.execPath, [join('Legacy', 'tests', 'serve.mjs')], { env: { ...process.env, PORT: String(port), RADAR_DB: db }, stdio: ['ignore', 'pipe', 'pipe'] });
     const [chunk] = await Promise.race([once(child.stdout, 'data'), once(child, 'exit').then(() => { throw new Error('Test server exited.'); })]);
     assert.match(String(chunk), /127\.0\.0\.1/);
   };

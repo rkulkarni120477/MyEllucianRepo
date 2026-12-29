@@ -16,11 +16,11 @@ The test and deployment statements below describe the previous architecture. The
 | Viewer and contributor permissions | Working. A viewer's write was refused and a contributor's was accepted by the live database. |
 | AI intake: paste the text of a public page and review the suggested records | Local LangGraph/Ollama path tested; Claude-hosted path tested with simulated AI answers only. |
 | Local LangGraph agents and SQLite | Local development only. Dashboard, tracker, weekly review, brief and intake workflows are available. |
-| Manual online refresh | Local tracker can fetch one linked public HTML source at a time, subject to robots.txt and review. No automatic discovery or schedule. |
+| Online refresh | Local search and crawling run every two hours while the backend is running; results require review. |
 | AI governance | Local service/model status, measured token usage and agent activity. Total cost is unavailable without compute cost and billing data. |
 | AI-written summary of the brief | Built. Tested with simulated AI answers only. |
 | AWS version | Retired legacy starter code; it does not deploy the current architecture. |
-| Weekly automated research | Not running. Designed in [REFRESH-WORKFLOW.md](REFRESH-WORKFLOW.md). |
+| Automated research | Local two-hour schedule; see [REFRESH-WORKFLOW.md](REFRESH-WORKFLOW.md). |
 
 ## How it was tested
 

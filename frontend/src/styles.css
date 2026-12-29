@@ -1,3 +1,16 @@
 #root {
   display: contents;
 }
+
+.login {
+  grid-column: 1 / -1;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+}
+.login-card { width: min(100%, 420px); }
+.login-card h1 { margin-bottom: 16px; }
+.login-card form { display: grid; gap: 8px; margin-top: 24px; }
+.login-card form label { margin: 8px 0 0; }
+.login-card form button { margin-top: 12px; }
+.login-sso { display: inline-flex; align-items: center; text-decoration: none; margin-top: 12px; }

@@ -10,7 +10,7 @@ import { handle, clean, COLLECTIONS } from '../api/core.mjs';
 import { validateDev, validateOpp } from '../app/js/model.js';
 
 const root = fileURLToPath(new URL('../app/', import.meta.url));
-const project = fileURLToPath(new URL('../', import.meta.url));
+const project = fileURLToPath(new URL('../../', import.meta.url));
 const dbPath = resolve(process.env.RADAR_DB || join(project, '.ellucian_radar.sqlite'));
 if (!process.env.RADAR_DB && !existsSync(dbPath) && existsSync(join(project, '.radar.sqlite'))) {
   throw new Error('Existing .radar.sqlite found. Stop all database users and rename it and any -wal/-shm files to .ellucian_radar.sqlite before starting; see README.');
@@ -67,7 +67,7 @@ function importMissing(input) {
 }
 function runAgent(name, input, response) {
   return new Promise((ok, bad) => {
-    const child = spawn(process.env.RADAR_PYTHON || 'python', ['-m', 'agents.run', dbPath, name], { cwd: project, windowsHide: true });
+    const child = spawn(process.env.RADAR_PYTHON || 'python', ['-m', 'agents.run', dbPath, name], { cwd: join(project, 'backend'), windowsHide: true });
     let out = '', err = '', expired = false;
     const timer = setTimeout(() => { expired = true; child.kill(); }, 1200000);
     const disconnected = () => { if (!response.writableEnded) child.kill(); };
