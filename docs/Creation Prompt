@@ -1,0 +1,288 @@
+Build an AI-Enabled Ellucian Migration Intelligence and Opportunity Management Platform
+1. Role and context
+Act as a senior higher education market intelligence specialist, enterprise SaaS implementation consultant, business development strategist and full-stack application architect.
+
+Academian is an education technology services company focused on consulting, technology implementation, systems integration, managed services and specialized staffing. We are expanding our Ellucian implementation and support capabilities across the United States and Canada.
+
+Our objective is to proactively identify institutional opportunities, strengthen our partnership with Ellucian and build a qualified pipeline of implementation, integration, migration and staffing engagements.
+
+2. Business objective
+Design and build a secure, interactive, AI-enabled web application called Ellucian Migration Radar that serves as Academian’s centralized market intelligence and opportunity management platform.
+
+The application should help us:
+
+Identify new opportunities before formal procurement begins.
+
+Track institutional SaaS migration plans and implementation progress.
+
+Identify potential implementation, integration, consulting and staffing requirements.
+
+Convert market intelligence into actionable business development opportunities.
+
+Provide leadership with an ongoing view of market activity and the qualified opportunity pipeline.
+
+3. Market intelligence and research scope
+Monitor colleges, universities and higher education systems across the United States and Canada for:
+
+Ellucian Banner and Colleague SaaS migrations.
+
+ERP and Student Information System modernization.
+
+Institutional announcements and board decisions.
+
+RFPs, RFIs and procurement notices.
+
+SaaS readiness and migration assessments.
+
+Implementation schedules and go-live milestones.
+
+Ellucian announcements and partnership developments.
+
+Relevant job postings and staffing requirements.
+
+Integration, data migration, testing, change management and post-implementation support opportunities.
+
+Prioritize authoritative sources, including institutional websites, procurement portals, Ellucian announcements, board meeting documents and official career portals.
+
+Provide source URLs, publication dates and verification dates. Do not fabricate findings, timelines or commercial opportunities.
+
+4. Intelligence classification
+Maintain a clear distinction between evidence-backed developments and potential business opportunities.
+
+Evidence classification:
+
+Confirmed development
+
+Potential lead
+
+Unverified information
+
+Opportunity lifecycle:
+
+Identified
+
+Qualification in progress
+
+Qualified opportunity
+
+Relationship development
+
+Proposal or RFP stage
+
+Won
+
+Lost
+
+On hold
+
+A confirmed institutional migration must not automatically be classified as a confirmed Academian business opportunity.
+
+Allow users to update these classifications independently as additional information becomes available.
+
+5. Application capabilities
+Executive dashboard
+Provide a consolidated view of:
+
+Institutions being tracked.
+
+Confirmed migrations and potential leads.
+
+U.S. versus Canadian market activity.
+
+Opportunities by product, institution and implementation stage.
+
+Estimated and qualified pipeline value.
+
+Upcoming RFP deadlines and implementation milestones.
+
+Outstanding and overdue follow-ups.
+
+Opportunities requiring leadership attention.
+
+Market intelligence tracker
+Create a searchable, filterable register with the following fields:
+
+Institution and geography
+
+Institution type
+
+Ellucian product and functional area
+
+Development category
+
+Evidence classification
+
+Current technology environment
+
+Target SaaS environment
+
+Migration and implementation stage
+
+Announcement date
+
+Expected implementation and go-live timeline
+
+Implementation partner, if known
+
+Source and reference links
+
+Last verification date
+
+Evidence summary
+
+Opportunity management
+Allow users to capture and manage:
+
+Potential Academian service offerings
+
+Implementation and staffing requirements
+
+Opportunity owner
+
+Relationship owner
+
+Key stakeholders
+
+Opportunity lifecycle stage
+
+Estimated opportunity value and currency
+
+Probability of conversion
+
+Next action
+
+Follow-up date
+
+Qualification notes
+
+Interaction and update history
+
+Keep estimated opportunity values separate from confirmed bookings. Do not invent pipeline values or probabilities.
+
+Weekly review
+Create a weekly review workspace covering:
+
+Newly identified developments.
+
+Changes to existing migration activities.
+
+New RFPs and upcoming deadlines.
+
+New implementation and staffing signals.
+
+Opportunities requiring qualification.
+
+Overdue actions.
+
+Recommended priorities for the upcoming week.
+
+Intelligence brief
+Generate a concise, source-linked executive brief that can be refreshed as new information is captured.
+
+Organize the brief into confirmed developments, potential leads, implementation opportunities, staffing opportunities and recommended next actions.
+
+6. AI and automation
+Design the application to support an automated weekly intelligence gathering process.
+
+The AI-enabled workflow should:
+
+Research relevant publicly available sources.
+
+Identify new developments and changes to existing records.
+
+Deduplicate findings.
+
+Classify evidence and assess relevance.
+
+Identify potential Academian service opportunities.
+
+Recommend qualification actions.
+
+Present uncertain findings for human review.
+
+Update the tracker following appropriate validation.
+
+Generate the weekly executive intelligence brief.
+
+Preserve existing manually entered notes, ownership assignments and commercial information during automated updates.
+
+Do not claim that automated research or integrations are operational unless they have been implemented and tested.
+
+7. User experience
+Design a modern, professional enterprise application suitable for Academian’s leadership, Sales, Account Management, Pre-sales, Solutions and Ellucian practice teams.
+
+Include:
+
+Responsive dashboard
+
+Structured tables and filters
+
+Editable record forms
+
+Institution-level detail views
+
+Opportunity pipeline views
+
+Weekly review workspace
+
+Export capabilities
+
+Historical activity tracking
+
+Prioritize usability, actionable intelligence and minimal administrative effort over unnecessary visual complexity.
+
+8. Security, collaboration and hosting
+Build the initial application as a functional private ChatGPT Site, while keeping its architecture portable for future deployment within Academian’s AWS environment.
+
+The production architecture should support:
+
+Corporate SSO and MFA.
+
+Role-based access control.
+
+Administrator, contributor and viewer roles.
+
+Shared, persistent data storage.
+
+Encryption at rest and in transit.
+
+Audit trails and change history.
+
+Secure API access.
+
+Backup and recovery.
+
+Environment separation.
+
+Custom corporate domain.
+
+Consider AWS Amplify, Cognito, API Gateway, Lambda, DynamoDB, S3 and EventBridge as potential services. Recommend alternatives where justified.
+
+Do not store credentials in source code or expose confidential commercial information publicly.
+
+9. Deliverables
+Deliver:
+
+A functional, interactive web application.
+
+An initial dataset populated with verified, source-linked institutional developments.
+
+Persistent and editable opportunity records.
+
+Executive dashboard, weekly review and intelligence brief.
+
+A proposed automated intelligence refresh workflow.
+
+A recommended AWS production architecture.
+
+Source code and migration guidance suitable for future deployment by Academian’s engineering team.
+
+Clear documentation of implemented capabilities, pending enhancements and known limitations.
+
+10. Acceptance criteria
+The application must allow authorized users to add, edit, search, filter, classify and manage institutional developments and business opportunities without rebuilding the application.
+
+Verify data persistence, source links, filtering, record management and reporting functionality. Preserve the distinction between confirmed market developments and potential Academian opportunities.
+
+Proceed with reasonable, reversible assumptions where necessary. Identify decisions requiring further approval and clearly disclose any features that could not be implemented or verified.
+

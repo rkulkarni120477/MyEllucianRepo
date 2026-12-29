@@ -1,0 +1,2294 @@
+{
+ "schema": 1,
+ "developments": [
+  {
+   "id": "george-washington-university",
+   "institution": "George Washington University",
+   "country": "United States",
+   "region": "District of Columbia",
+   "type": "4-year private",
+   "product": "Banner",
+   "areas": [
+    "Student",
+    "HCM",
+    "Finance",
+    "Financial aid",
+    "Integration"
+   ],
+   "category": "SaaS migration",
+   "evidence": "Confirmed development",
+   "stage": "Implementation in progress",
+   "announced": "2024-04-03",
+   "summary": "GW is moving its student and HR systems to Banner SaaS. The project page says work kicked off in March 2024 as a 12 to 24 month effort. It lists a fifth mock data migration in summer 2026, a sixth planned for September 2026 and a “Day in the Life” performance event for October 2026. The page tracks integrations, reports and extensions as of 1 November 2026 and does not give a go-live date.",
+   "sources": [
+    {
+     "url": "https://it.gwu.edu/banner-modernization",
+     "title": "GW IT: Banner Modernization",
+     "published": ""
+    },
+    {
+     "url": "https://www.ellucian.com/newsroom/george-washington-university-selects-ellucian-banner-saas-modernize-employee-and-student",
+     "published": "2024-04-03",
+     "title": "Ellucian: GW selects Banner SaaS"
+    },
+    {
+     "url": "https://www.ellucian.com/customer-stories/gwu-future-proof-cloud-innovation",
+     "published": "2025-11-19",
+     "title": "Ellucian customer story: George Washington University"
+    }
+   ],
+   "currentEnv": "Banner on premises, with Blackboard and Degree Works integrations",
+   "targetEnv": "Ellucian Banner SaaS",
+   "timeline": "Kicked off 28 March 2024 as a 12 to 24 month project. No go-live date is published.",
+   "partner": "Ellucian (delivery named on the GW project page)",
+   "milestones": [
+    {
+     "date": "2026-09",
+     "label": "Mock data migration 6",
+     "kind": "Milestone"
+    },
+    {
+     "date": "2026-10",
+     "label": "“Day in the Life” performance event",
+     "kind": "Milestone"
+    }
+   ],
+   "serviceFit": [
+    "Integration services",
+    "Data migration",
+    "Testing",
+    "Change management and training"
+   ],
+   "notes": "",
+   "verified": "2026-12-28",
+   "createdAt": "2026-12-28T09:30:00.000Z",
+   "createdBy": "initial-research",
+   "updatedAt": "2026-12-28T09:30:00.000Z",
+   "history": {
+    "0-seed": {
+     "at": "2026-12-28T09:30:00.000Z",
+     "by": "initial-research",
+     "action": "created",
+     "note": "Read and recorded from the linked sources on 28 December 2026"
+    }
+   }
+  },
+  {
+   "id": "george-washington-university-2",
+   "institution": "George Washington University",
+   "country": "United States",
+   "region": "District of Columbia",
+   "type": "4-year private",
+   "product": "Banner",
+   "areas": [
+    "Student"
+   ],
+   "category": "Job posting or staffing",
+   "evidence": "Potential lead",
+   "stage": "Implementation in progress",
+   "announced": "2026-12-11",
+   "summary": "GW Law is hiring an Assistant Director for Registration and Records whose duties include maintaining course and section data in Banner. This is a day-to-day user role, not a migration role, so it is only a weak staffing signal. A search of GW’s job site for “Banner” returned four postings, none of them a migration or technical role by title.",
+   "sources": [
+    {
+     "url": "https://www.gwu.jobs/postings/130552",
+     "title": "GW jobs: Assistant Director for Registration and Records",
+     "published": "2026-12-11"
+    }
+   ],
+   "currentEnv": "",
+   "targetEnv": "",
+   "timeline": "Posting opened 11 December 2026. No closing date noted.",
+   "partner": "",
+   "milestones": [],
+   "serviceFit": [
+    "Specialized staffing"
+   ],
+   "notes": "",
+   "verified": "2026-12-28",
+   "createdAt": "2026-12-28T09:30:00.000Z",
+   "createdBy": "initial-research",
+   "updatedAt": "2026-12-28T09:30:00.000Z",
+   "history": {
+    "0-seed": {
+     "at": "2026-12-28T09:30:00.000Z",
+     "by": "initial-research",
+     "action": "created",
+     "note": "Read and recorded from the linked sources on 28 December 2026"
+    }
+   }
+  },
+  {
+   "id": "university-of-mississippi",
+   "institution": "University of Mississippi",
+   "country": "United States",
+   "region": "Mississippi",
+   "type": "4-year public",
+   "product": "Banner",
+   "areas": [
+    "Student",
+    "Financial aid",
+    "Integration"
+   ],
+   "category": "SaaS migration",
+   "evidence": "Confirmed development",
+   "stage": "Live",
+   "announced": "2024-08-14",
+   "summary": "Project Encompass replaces SAP with Banner for student information and Workday for HR, payroll and finance. The university says Banner became the academic system of record as of the Fall 2026 term. Workday finance is due to go live on 1 July 2027 and budgeting in January 2028, and third-party integrations continue through January 2028. Support for the current SAP platform ends in December 2027.",
+   "sources": [
+    {
+     "url": "https://olemiss.edu/encompass/",
+     "title": "Ole Miss: Encompass",
+     "published": ""
+    },
+    {
+     "url": "https://olemiss.edu/encompass/faqs/",
+     "title": "Ole Miss: Encompass FAQs",
+     "published": ""
+    },
+    {
+     "url": "https://www.ellucian.com/newsroom/university-mississippi-selects-ellucian-saas-platform-modernize-employee-and-student",
+     "published": "2024-08-14",
+     "title": "Ellucian: University of Mississippi selects the SaaS platform"
+    }
+   ],
+   "currentEnv": "SAP (in place since 1999), being replaced; Workday HR and payroll live",
+   "targetEnv": "Banner SaaS with Ellucian Experience, alongside Workday",
+   "timeline": "Banner has been the system of record since Fall 2026. Programme integrations run through January 2028.",
+   "partner": "",
+   "milestones": [
+    {
+     "date": "2027-07-01",
+     "label": "Workday finance go-live (affects Banner integrations)",
+     "kind": "Go-live"
+    },
+    {
+     "date": "2027-12",
+     "label": "End of life for the current SAP platform",
+     "kind": "Milestone"
+    },
+    {
+     "date": "2028-01",
+     "label": "Workday budgeting go-live and end of integration work",
+     "kind": "Go-live"
+    }
+   ],
+   "serviceFit": [
+    "Integration services",
+    "Post-implementation support",
+    "Reporting and analytics"
+   ],
+   "notes": "",
+   "verified": "2026-12-28",
+   "createdAt": "2026-12-28T09:30:00.000Z",
+   "createdBy": "initial-research",
+   "updatedAt": "2026-12-28T09:30:00.000Z",
+   "history": {
+    "0-seed": {
+     "at": "2026-12-28T09:30:00.000Z",
+     "by": "initial-research",
+     "action": "created",
+     "note": "Read and recorded from the linked sources on 28 December 2026"
+    }
+   }
+  },
+  {
+   "id": "northwest-state-community-college",
+   "institution": "Northwest State Community College",
+   "country": "United States",
+   "region": "Ohio",
+   "type": "2-year public",
+   "product": "Ellucian Student (base not stated)",
+   "areas": [
+    "Student"
+   ],
+   "category": "New platform selection",
+   "evidence": "Confirmed development",
+   "stage": "Selected, planning",
+   "announced": "2026-12-21",
+   "summary": "The college has chosen Ellucian Student and Lifelong Learning to replace aging, disconnected systems. The story describes expected rather than achieved outcomes and gives no go-live date.",
+   "sources": [
+    {
+     "url": "https://www.ellucian.com/customer-stories/northwest-state-community-college-workforce-education",
+     "published": "2026-12-21",
+     "title": "Ellucian customer story: Northwest State Community College"
+    }
+   ],
+   "currentEnv": "Aging, disconnected systems (not named)",
+   "targetEnv": "Ellucian Student with Lifelong Learning",
+   "timeline": "",
+   "partner": "",
+   "milestones": [],
+   "serviceFit": [
+    "Implementation support",
+    "Change management and training",
+    "Integration services"
+   ],
+   "notes": "",
+   "verified": "2026-12-28",
+   "createdAt": "2026-12-28T09:30:00.000Z",
+   "createdBy": "initial-research",
+   "updatedAt": "2026-12-28T09:30:00.000Z",
+   "history": {
+    "0-seed": {
+     "at": "2026-12-28T09:30:00.000Z",
+     "by": "initial-research",
+     "action": "created",
+     "note": "Read and recorded from the linked sources on 28 December 2026"
+    }
+   }
+  },
+  {
+   "id": "davenport-university",
+   "institution": "Davenport University",
+   "country": "United States",
+   "region": "Michigan",
+   "type": "4-year private",
+   "product": "Ellucian Student (base not stated)",
+   "areas": [
+    "Student",
+    "HCM",
+    "Finance"
+   ],
+   "category": "New platform selection",
+   "evidence": "Confirmed development",
+   "stage": "Selected, planning",
+   "announced": "2026-11-25",
+   "summary": "Davenport selected Ellucian Student with HCM and Finance to replace an on-premises system, as part of a plan to automate 80% of critical business processes. Staff are described as looking ahead to go-live, and no date is given.",
+   "sources": [
+    {
+     "url": "https://www.ellucian.com/customer-stories/davenport-university-ellucian-student-ai",
+     "published": "2026-11-25",
+     "title": "Ellucian customer story: Davenport University"
+    }
+   ],
+   "currentEnv": "On-premises ERP (not named)",
+   "targetEnv": "Ellucian Student, HCM and Finance (SaaS)",
+   "timeline": "",
+   "partner": "",
+   "milestones": [],
+   "serviceFit": [
+    "Implementation support",
+    "Change management and training",
+    "Integration services"
+   ],
+   "notes": "",
+   "verified": "2026-12-28",
+   "createdAt": "2026-12-28T09:30:00.000Z",
+   "createdBy": "initial-research",
+   "updatedAt": "2026-12-28T09:30:00.000Z",
+   "history": {
+    "0-seed": {
+     "at": "2026-12-28T09:30:00.000Z",
+     "by": "initial-research",
+     "action": "created",
+     "note": "Read and recorded from the linked sources on 28 December 2026"
+    }
+   }
+  },
+  {
+   "id": "southern-connecticut-state-university",
+   "institution": "Southern Connecticut State University",
+   "country": "United States",
+   "region": "Connecticut",
+   "type": "4-year public",
+   "product": "Banner",
+   "areas": [
+    "Student",
+    "HCM",
+    "Finance"
+   ],
+   "category": "SaaS migration",
+   "evidence": "Confirmed development",
+   "stage": "Implementation in progress",
+   "announced": "2026-11-18",
+   "summary": "Southern is moving to Ellucian Student, HCM and Finance powered by Banner and is redesigning legacy processes as part of the change. The story gives no go-live date.",
+   "sources": [
+    {
+     "url": "https://www.ellucian.com/customer-stories/southern-connecticut-state-university-creating-foundation-future",
+     "published": "2026-11-18",
+     "title": "Ellucian customer story: Southern Connecticut State University"
+    }
+   ],
+   "currentEnv": "Legacy and paper-based processes",
+   "targetEnv": "Ellucian Student, HCM and Finance powered by Banner (SaaS)",
+   "timeline": "",
+   "partner": "",
+   "milestones": [],
+   "serviceFit": [
+    "Change management and training",
+    "Testing",
+    "Implementation support"
+   ],
+   "notes": "",
+   "verified": "2026-12-28",
+   "createdAt": "2026-12-28T09:30:00.000Z",
+   "createdBy": "initial-research",
+   "updatedAt": "2026-12-28T09:30:00.000Z",
+   "history": {
+    "0-seed": {
+     "at": "2026-12-28T09:30:00.000Z",
+     "by": "initial-research",
+     "action": "created",
+     "note": "Read and recorded from the linked sources on 28 December 2026"
+    }
+   }
+  },
+  {
+   "id": "muskingum-university",
+   "institution": "Muskingum University",
+   "country": "United States",
+   "region": "Ohio",
+   "type": "4-year private",
+   "product": "Colleague",
+   "areas": [
+    "Student"
+   ],
+   "category": "Go-live",
+   "evidence": "Confirmed development",
+   "stage": "Live",
+   "announced": "2026-10-22",
+   "summary": "Muskingum is live on Ellucian Student powered by Colleague after nearly 40 years as a customer. The announcement covers the student system only.",
+   "sources": [
+    {
+     "url": "https://www.ellucian.com/newsroom/muskingum-university-goes-live-ellucian-student-transforming-campus-operations-advance",
+     "published": "2026-10-22",
+     "title": "Ellucian: Muskingum goes live"
+    }
+   ],
+   "currentEnv": "",
+   "targetEnv": "Ellucian Student powered by Colleague (SaaS)",
+   "timeline": "Live, announced 22 October 2026",
+   "partner": "",
+   "milestones": [],
+   "serviceFit": [
+    "Post-implementation support",
+    "Reporting and analytics"
+   ],
+   "notes": "",
+   "verified": "2026-12-28",
+   "createdAt": "2026-12-28T09:30:00.000Z",
+   "createdBy": "initial-research",
+   "updatedAt": "2026-12-28T09:30:00.000Z",
+   "history": {
+    "0-seed": {
+     "at": "2026-12-28T09:30:00.000Z",
+     "by": "initial-research",
+     "action": "created",
+     "note": "Read and recorded from the linked sources on 28 December 2026"
+    }
+   }
+  },
+  {
+   "id": "king-university",
+   "institution": "King University",
+   "country": "United States",
+   "region": "Tennessee",
+   "type": "4-year private",
+   "product": "Colleague",
+   "areas": [
+    "Student",
+    "HCM",
+    "Finance"
+   ],
+   "category": "Go-live",
+   "evidence": "Confirmed development",
+   "stage": "Live",
+   "announced": "2026-10-20",
+   "summary": "King, a new Ellucian customer, replaced its legacy enterprise system with Ellucian Student, HCM and Finance powered by Colleague.",
+   "sources": [
+    {
+     "url": "https://www.ellucian.com/newsroom/king-university-goes-live-ellucian-student-hcm-and-finance",
+     "published": "2026-10-20",
+     "title": "Ellucian: King University goes live"
+    }
+   ],
+   "currentEnv": "Legacy enterprise system (replaced, not named)",
+   "targetEnv": "Ellucian Student, HCM and Finance powered by Colleague (SaaS)",
+   "timeline": "Live, announced 20 October 2026",
+   "partner": "",
+   "milestones": [],
+   "serviceFit": [
+    "Post-implementation support",
+    "Reporting and analytics"
+   ],
+   "notes": "",
+   "verified": "2026-12-28",
+   "createdAt": "2026-12-28T09:30:00.000Z",
+   "createdBy": "initial-research",
+   "updatedAt": "2026-12-28T09:30:00.000Z",
+   "history": {
+    "0-seed": {
+     "at": "2026-12-28T09:30:00.000Z",
+     "by": "initial-research",
+     "action": "created",
+     "note": "Read and recorded from the linked sources on 28 December 2026"
+    }
+   }
+  },
+  {
+   "id": "lewis-university",
+   "institution": "Lewis University",
+   "country": "United States",
+   "region": "Illinois",
+   "type": "4-year private",
+   "product": "Ellucian Student (base not stated)",
+   "areas": [
+    "Student",
+    "HCM",
+    "Finance"
+   ],
+   "category": "SaaS migration",
+   "evidence": "Confirmed development",
+   "stage": "Selected, planning",
+   "announced": "2026-09-30",
+   "summary": "Lewis is launching Project Tailwind, a university-wide move from an on-premises environment to Ellucian Student, HCM and Finance under its 2026 to 2029 strategic plan. The CIO is quoted saying the university wants a trusted advisor, not just an implementation partner, and saw Ellucian in that role.",
+   "sources": [
+    {
+     "url": "https://www.ellucian.com/newsroom/lewis-university-selects-ellucian-student-advance-strategic-plan-and-power-future-growth",
+     "published": "2026-09-30",
+     "title": "Ellucian: Lewis selects Ellucian Student"
+    },
+    {
+     "url": "https://www.ellucian.com/customer-stories/lewis-university-modernizes-ellucian-student",
+     "published": "2026-10-16",
+     "title": "Ellucian customer story: Lewis University"
+    }
+   ],
+   "currentEnv": "On-premises Ellucian environment",
+   "targetEnv": "Ellucian Student, HCM and Finance (SaaS)",
+   "timeline": "Part of the 2026 to 2029 strategic plan. No go-live date is stated.",
+   "partner": "",
+   "milestones": [],
+   "serviceFit": [
+    "Change management and training",
+    "Integration services",
+    "Testing"
+   ],
+   "notes": "",
+   "verified": "2026-12-28",
+   "createdAt": "2026-12-28T09:30:00.000Z",
+   "createdBy": "initial-research",
+   "updatedAt": "2026-12-28T09:30:00.000Z",
+   "history": {
+    "0-seed": {
+     "at": "2026-12-28T09:30:00.000Z",
+     "by": "initial-research",
+     "action": "created",
+     "note": "Read and recorded from the linked sources on 28 December 2026"
+    }
+   }
+  },
+  {
+   "id": "oral-roberts-university",
+   "institution": "Oral Roberts University",
+   "country": "United States",
+   "region": "Oklahoma",
+   "type": "4-year private",
+   "product": "Banner",
+   "areas": [
+    "Student",
+    "Platform and portal"
+   ],
+   "category": "SaaS migration",
+   "evidence": "Confirmed development",
+   "stage": "Status not stated",
+   "announced": "2026-09-17",
+   "summary": "ORU is modernizing with Ellucian Student powered by Banner and reports a 70% reduction in registration time. The story reports results but does not say outright that the full system is live.",
+   "sources": [
+    {
+     "url": "https://www.ellucian.com/customer-stories/oral-roberts-university-sis-saas-modernization",
+     "published": "2026-09-17",
+     "title": "Ellucian customer story: Oral Roberts University"
+    }
+   ],
+   "currentEnv": "",
+   "targetEnv": "Ellucian Student powered by Banner (SaaS)",
+   "timeline": "",
+   "partner": "",
+   "milestones": [],
+   "serviceFit": [
+    "Post-implementation support"
+   ],
+   "notes": "",
+   "verified": "2026-12-28",
+   "createdAt": "2026-12-28T09:30:00.000Z",
+   "createdBy": "initial-research",
+   "updatedAt": "2026-12-28T09:30:00.000Z",
+   "history": {
+    "0-seed": {
+     "at": "2026-12-28T09:30:00.000Z",
+     "by": "initial-research",
+     "action": "created",
+     "note": "Read and recorded from the linked sources on 28 December 2026"
+    }
+   }
+  },
+  {
+   "id": "franklin-marshall-college",
+   "institution": "Franklin & Marshall College",
+   "country": "United States",
+   "region": "Pennsylvania",
+   "type": "4-year private",
+   "product": "Banner",
+   "areas": [
+    "Student",
+    "Analytics",
+    "Platform and portal"
+   ],
+   "category": "SaaS migration",
+   "evidence": "Confirmed development",
+   "stage": "Implementation in progress",
+   "announced": "2026-07-23",
+   "summary": "The college is moving from on-premises Banner to Ellucian Student powered by Banner. Ellucian Experience is in place, and the college is preparing to expand its use of Insights.",
+   "sources": [
+    {
+     "url": "https://www.ellucian.com/customer-stories/franklin-and-marshall-college-modernizing-create-single-student-experience",
+     "published": "2026-07-23",
+     "title": "Ellucian customer story: Franklin & Marshall College"
+    }
+   ],
+   "currentEnv": "Banner on premises, with Ellucian Experience in place",
+   "targetEnv": "Ellucian Student powered by Banner (SaaS), with Insights",
+   "timeline": "",
+   "partner": "",
+   "milestones": [],
+   "serviceFit": [
+    "Reporting and analytics",
+    "Integration services",
+    "Testing"
+   ],
+   "notes": "",
+   "verified": "2026-12-28",
+   "createdAt": "2026-12-28T09:30:00.000Z",
+   "createdBy": "initial-research",
+   "updatedAt": "2026-12-28T09:30:00.000Z",
+   "history": {
+    "0-seed": {
+     "at": "2026-12-28T09:30:00.000Z",
+     "by": "initial-research",
+     "action": "created",
+     "note": "Read and recorded from the linked sources on 28 December 2026"
+    }
+   }
+  },
+  {
+   "id": "anne-arundel-community-college",
+   "institution": "Anne Arundel Community College",
+   "country": "United States",
+   "region": "Maryland",
+   "type": "2-year public",
+   "product": "Colleague",
+   "areas": [
+    "Student",
+    "Platform and portal"
+   ],
+   "category": "Go-live",
+   "evidence": "Confirmed development",
+   "stage": "Live",
+   "announced": "2026-06-23",
+   "summary": "The college moved from on-premises Colleague to SaaS and removed about 6,000 legacy customizations. It is now extending automation on the Ellucian Platform.",
+   "sources": [
+    {
+     "url": "https://www.ellucian.com/customer-stories/aacc-modernization-delivers-automation-campuswide-value",
+     "published": "2026-06-23",
+     "title": "Ellucian customer story: Anne Arundel Community College"
+    }
+   ],
+   "currentEnv": "Colleague on premises (replaced)",
+   "targetEnv": "Ellucian Student powered by Colleague (SaaS)",
+   "timeline": "",
+   "partner": "",
+   "milestones": [],
+   "serviceFit": [
+    "Post-implementation support"
+   ],
+   "notes": "",
+   "verified": "2026-12-28",
+   "createdAt": "2026-12-28T09:30:00.000Z",
+   "createdBy": "initial-research",
+   "updatedAt": "2026-12-28T09:30:00.000Z",
+   "history": {
+    "0-seed": {
+     "at": "2026-12-28T09:30:00.000Z",
+     "by": "initial-research",
+     "action": "created",
+     "note": "Read and recorded from the linked sources on 28 December 2026"
+    }
+   }
+  },
+  {
+   "id": "excelsior-university",
+   "institution": "Excelsior University",
+   "country": "United States",
+   "region": "New York",
+   "type": "4-year private",
+   "product": "Banner",
+   "areas": [
+    "Student"
+   ],
+   "category": "New platform selection",
+   "evidence": "Confirmed development",
+   "stage": "Implementation in progress",
+   "announced": "2026-05-01",
+   "summary": "Excelsior ran an RFP and chose Ellucian Student powered by Banner to replace a student system it built itself 24 years ago. Implementation was described as ongoing, and Scholarship Universe was already in use.",
+   "sources": [
+    {
+     "url": "https://www.ellucian.com/customer-stories/excelsior-university-modernizing-institutional-transformation",
+     "published": "2026-05-01",
+     "title": "Ellucian customer story: Excelsior University"
+    }
+   ],
+   "currentEnv": "Homegrown student system, 24 years old",
+   "targetEnv": "Ellucian Student powered by Banner (SaaS)",
+   "timeline": "",
+   "partner": "",
+   "milestones": [],
+   "serviceFit": [
+    "Data migration",
+    "Testing",
+    "Specialized staffing"
+   ],
+   "notes": "",
+   "verified": "2026-12-28",
+   "createdAt": "2026-12-28T09:30:00.000Z",
+   "createdBy": "initial-research",
+   "updatedAt": "2026-12-28T09:30:00.000Z",
+   "history": {
+    "0-seed": {
+     "at": "2026-12-28T09:30:00.000Z",
+     "by": "initial-research",
+     "action": "created",
+     "note": "Read and recorded from the linked sources on 28 December 2026"
+    }
+   }
+  },
+  {
+   "id": "ellucian-saas-go-lives-first-quarter-2026",
+   "institution": "Ellucian SaaS go-lives, first quarter 2026",
+   "country": "Not country-specific",
+   "region": "",
+   "type": "Vendor or partner",
+   "product": "Banner and Colleague",
+   "areas": [
+    "Student",
+    "HCM",
+    "Finance"
+   ],
+   "category": "Market development",
+   "evidence": "Confirmed development",
+   "stage": "Live",
+   "announced": "2026-04-20",
+   "summary": "Ellucian reports that 26 institutions went live on its SaaS student and ERP systems in the first quarter of 2026, its highest quarter so far. The count is worldwide, not only the United States and Canada.",
+   "sources": [
+    {
+     "url": "https://www.ellucian.com/newsroom/ellucian-achieves-record-saas-sis-and-erp-go-lives-26-institutions-q1-2026",
+     "published": "2026-04-20",
+     "title": "Ellucian: 26 go-lives in Q1 2026"
+    },
+    {
+     "url": "https://www.ellucian.com/newsroom/ellucian-achieves-record-saas-adoption-32-institutional-go-lives-2025",
+     "published": "2026-02-17",
+     "title": "Ellucian: 32 go-lives in 2025"
+    }
+   ],
+   "currentEnv": "",
+   "targetEnv": "",
+   "timeline": "",
+   "partner": "",
+   "milestones": [],
+   "serviceFit": [],
+   "notes": "",
+   "verified": "2026-12-28",
+   "createdAt": "2026-12-28T09:30:00.000Z",
+   "createdBy": "initial-research",
+   "updatedAt": "2026-12-28T09:30:00.000Z",
+   "history": {
+    "0-seed": {
+     "at": "2026-12-28T09:30:00.000Z",
+     "by": "initial-research",
+     "action": "created",
+     "note": "Read and recorded from the linked sources on 28 December 2026"
+    }
+   }
+  },
+  {
+   "id": "aurora-university",
+   "institution": "Aurora University",
+   "country": "United States",
+   "region": "Illinois",
+   "type": "4-year private",
+   "product": "Other or not stated",
+   "areas": [],
+   "category": "Go-live",
+   "evidence": "Confirmed development",
+   "stage": "Live",
+   "announced": "2026-04-20",
+   "summary": "Named by Ellucian among the institutions that went live on its SaaS systems in the first quarter of 2026. The announcement does not say which modules or whether they run on Banner or Colleague.",
+   "sources": [
+    {
+     "url": "https://www.ellucian.com/newsroom/ellucian-achieves-record-saas-sis-and-erp-go-lives-26-institutions-q1-2026",
+     "published": "2026-04-20",
+     "title": "Ellucian: 26 go-lives in Q1 2026"
+    }
+   ],
+   "currentEnv": "",
+   "targetEnv": "",
+   "timeline": "Live in the first quarter of 2026",
+   "partner": "",
+   "milestones": [],
+   "serviceFit": [
+    "Post-implementation support"
+   ],
+   "notes": "",
+   "verified": "2026-12-28",
+   "createdAt": "2026-12-28T09:30:00.000Z",
+   "createdBy": "initial-research",
+   "updatedAt": "2026-12-28T09:30:00.000Z",
+   "history": {
+    "0-seed": {
+     "at": "2026-12-28T09:30:00.000Z",
+     "by": "initial-research",
+     "action": "created",
+     "note": "Read and recorded from the linked sources on 28 December 2026"
+    }
+   }
+  },
+  {
+   "id": "norwich-university",
+   "institution": "Norwich University",
+   "country": "United States",
+   "region": "Vermont",
+   "type": "4-year private",
+   "product": "Other or not stated",
+   "areas": [],
+   "category": "Go-live",
+   "evidence": "Confirmed development",
+   "stage": "Live",
+   "announced": "2026-04-20",
+   "summary": "Named by Ellucian among the institutions that went live on its SaaS systems in the first quarter of 2026. The announcement does not say which modules or whether they run on Banner or Colleague.",
+   "sources": [
+    {
+     "url": "https://www.ellucian.com/newsroom/ellucian-achieves-record-saas-sis-and-erp-go-lives-26-institutions-q1-2026",
+     "published": "2026-04-20",
+     "title": "Ellucian: 26 go-lives in Q1 2026"
+    }
+   ],
+   "currentEnv": "",
+   "targetEnv": "",
+   "timeline": "Live in the first quarter of 2026",
+   "partner": "",
+   "milestones": [],
+   "serviceFit": [
+    "Post-implementation support"
+   ],
+   "notes": "",
+   "verified": "2026-12-28",
+   "createdAt": "2026-12-28T09:30:00.000Z",
+   "createdBy": "initial-research",
+   "updatedAt": "2026-12-28T09:30:00.000Z",
+   "history": {
+    "0-seed": {
+     "at": "2026-12-28T09:30:00.000Z",
+     "by": "initial-research",
+     "action": "created",
+     "note": "Read and recorded from the linked sources on 28 December 2026"
+    }
+   }
+  },
+  {
+   "id": "parkland-college",
+   "institution": "Parkland College",
+   "country": "United States",
+   "region": "Illinois",
+   "type": "2-year public",
+   "product": "Colleague",
+   "areas": [
+    "Student",
+    "HCM",
+    "Finance"
+   ],
+   "category": "Go-live",
+   "evidence": "Confirmed development",
+   "stage": "Live",
+   "announced": "2026-04-14",
+   "summary": "Parkland went live in the first quarter of 2026 on Ellucian Student, HCM and Finance powered by Colleague. The customer story says 560 customizations were removed.",
+   "sources": [
+    {
+     "url": "https://www.ellucian.com/newsroom/parkland-college-completes-saas-erp-modernization-and-goes-live-ellucian-student",
+     "published": "2026-04-14",
+     "title": "Ellucian: Parkland goes live"
+    },
+    {
+     "url": "https://www.ellucian.com/customer-stories/parkland-college-modernizes-ellucian-saas",
+     "published": "",
+     "title": "Ellucian customer story: Parkland College"
+    }
+   ],
+   "currentEnv": "",
+   "targetEnv": "Ellucian Student, HCM and Finance powered by Colleague (SaaS)",
+   "timeline": "Live in the first quarter of 2026",
+   "partner": "",
+   "milestones": [],
+   "serviceFit": [
+    "Post-implementation support",
+    "Reporting and analytics"
+   ],
+   "notes": "",
+   "verified": "2026-12-28",
+   "createdAt": "2026-12-28T09:30:00.000Z",
+   "createdBy": "initial-research",
+   "updatedAt": "2026-12-28T09:30:00.000Z",
+   "history": {
+    "0-seed": {
+     "at": "2026-12-28T09:30:00.000Z",
+     "by": "initial-research",
+     "action": "created",
+     "note": "Read and recorded from the linked sources on 28 December 2026"
+    }
+   }
+  },
+  {
+   "id": "new-mexico-military-institute",
+   "institution": "New Mexico Military Institute",
+   "country": "United States",
+   "region": "New Mexico",
+   "type": "2-year public",
+   "product": "Colleague",
+   "areas": [
+    "Student",
+    "HCM",
+    "Finance"
+   ],
+   "category": "New platform selection",
+   "evidence": "Confirmed development",
+   "stage": "Selected, planning",
+   "announced": "2026-04-01",
+   "summary": "NMMI selected Ellucian Student, HCM and Finance powered by Colleague. Implementation planning was under way in April 2026, with a phased move and no published dates.",
+   "sources": [
+    {
+     "url": "https://www.ellucian.com/newsroom/new-mexico-military-institute-modernize-technology-operations",
+     "published": "2026-04-01",
+     "title": "Ellucian: New Mexico Military Institute"
+    }
+   ],
+   "currentEnv": "Existing Ellucian environment (customer for nearly 25 years)",
+   "targetEnv": "Ellucian Student, HCM and Finance powered by Colleague (SaaS)",
+   "timeline": "Phased. No dates are published.",
+   "partner": "",
+   "milestones": [],
+   "serviceFit": [
+    "Implementation support",
+    "Change management and training"
+   ],
+   "notes": "",
+   "verified": "2026-12-28",
+   "createdAt": "2026-12-28T09:30:00.000Z",
+   "createdBy": "initial-research",
+   "updatedAt": "2026-12-28T09:30:00.000Z",
+   "history": {
+    "0-seed": {
+     "at": "2026-12-28T09:30:00.000Z",
+     "by": "initial-research",
+     "action": "created",
+     "note": "Read and recorded from the linked sources on 28 December 2026"
+    }
+   }
+  },
+  {
+   "id": "seton-hall-university",
+   "institution": "Seton Hall University",
+   "country": "United States",
+   "region": "New Jersey",
+   "type": "4-year private",
+   "product": "Banner",
+   "areas": [
+    "Student",
+    "Platform and portal"
+   ],
+   "category": "SaaS migration",
+   "evidence": "Confirmed development",
+   "stage": "Implementation in progress",
+   "announced": "2026-03-27",
+   "summary": "Seton Hall is deploying Ellucian Student powered by Banner in place of its on-premises Banner system.",
+   "sources": [
+    {
+     "url": "https://www.ellucian.com/customer-stories/seton-hall-university-ellucian-platform-saas-modernization",
+     "published": "2026-03-27",
+     "title": "Ellucian customer story: Seton Hall University"
+    }
+   ],
+   "currentEnv": "Banner on premises",
+   "targetEnv": "Ellucian Student powered by Banner (SaaS)",
+   "timeline": "",
+   "partner": "",
+   "milestones": [],
+   "serviceFit": [
+    "Integration services",
+    "Testing",
+    "Change management and training"
+   ],
+   "notes": "",
+   "verified": "2026-12-28",
+   "createdAt": "2026-12-28T09:30:00.000Z",
+   "createdBy": "initial-research",
+   "updatedAt": "2026-12-28T09:30:00.000Z",
+   "history": {
+    "0-seed": {
+     "at": "2026-12-28T09:30:00.000Z",
+     "by": "initial-research",
+     "action": "created",
+     "note": "Read and recorded from the linked sources on 28 December 2026"
+    }
+   }
+  },
+  {
+   "id": "east-tennessee-state-university",
+   "institution": "East Tennessee State University",
+   "country": "United States",
+   "region": "Tennessee",
+   "type": "4-year public",
+   "product": "Banner",
+   "areas": [
+    "Student",
+    "Financial aid"
+   ],
+   "category": "SaaS migration",
+   "evidence": "Confirmed development",
+   "stage": "Selected, planning",
+   "announced": "2026-03-19",
+   "summary": "ETSU selected Ellucian Student powered by Banner for more than 14,000 students. Implementation planning was under way, and the move will be phased.",
+   "sources": [
+    {
+     "url": "https://www.ellucian.com/newsroom/east-tennessee-state-university-selects-ellucian-student-modernize-student-systems",
+     "published": "2026-03-19",
+     "title": "Ellucian: ETSU selects Ellucian Student"
+    }
+   ],
+   "currentEnv": "Existing Ellucian environment (customer for nearly 30 years)",
+   "targetEnv": "Ellucian Student powered by Banner (SaaS)",
+   "timeline": "Phased. No dates are published.",
+   "partner": "",
+   "milestones": [],
+   "serviceFit": [
+    "Implementation support",
+    "Change management and training",
+    "Testing"
+   ],
+   "notes": "",
+   "verified": "2026-12-28",
+   "createdAt": "2026-12-28T09:30:00.000Z",
+   "createdBy": "initial-research",
+   "updatedAt": "2026-12-28T09:30:00.000Z",
+   "history": {
+    "0-seed": {
+     "at": "2026-12-28T09:30:00.000Z",
+     "by": "initial-research",
+     "action": "created",
+     "note": "Read and recorded from the linked sources on 28 December 2026"
+    }
+   }
+  },
+  {
+   "id": "tennessee-public-universities-two-not-named",
+   "institution": "Tennessee public universities (two not named)",
+   "country": "United States",
+   "region": "Tennessee",
+   "type": "4-year public",
+   "product": "Other or not stated",
+   "areas": [],
+   "category": "SaaS migration",
+   "evidence": "Potential lead",
+   "stage": "Status not stated",
+   "announced": "2026-03-19",
+   "summary": "Ellucian’s ETSU announcement says three of Tennessee’s four-year public institutions are starting Ellucian SaaS projects in 2026. ETSU is one. The other two are not named, so they still need to be identified.",
+   "sources": [
+    {
+     "url": "https://www.ellucian.com/newsroom/east-tennessee-state-university-selects-ellucian-student-modernize-student-systems",
+     "published": "2026-03-19",
+     "title": "Ellucian: ETSU selects Ellucian Student"
+    }
+   ],
+   "currentEnv": "",
+   "targetEnv": "Ellucian SaaS",
+   "timeline": "Starting in 2026, according to Ellucian",
+   "partner": "",
+   "milestones": [],
+   "serviceFit": [
+    "SaaS readiness assessment",
+    "Implementation support"
+   ],
+   "notes": "",
+   "verified": "2026-12-28",
+   "createdAt": "2026-12-28T09:30:00.000Z",
+   "createdBy": "initial-research",
+   "updatedAt": "2026-12-28T09:30:00.000Z",
+   "history": {
+    "0-seed": {
+     "at": "2026-12-28T09:30:00.000Z",
+     "by": "initial-research",
+     "action": "created",
+     "note": "Read and recorded from the linked sources on 28 December 2026"
+    }
+   }
+  },
+  {
+   "id": "carroll-university",
+   "institution": "Carroll University",
+   "country": "United States",
+   "region": "Wisconsin",
+   "type": "4-year private",
+   "product": "Colleague",
+   "areas": [
+    "Student",
+    "HCM",
+    "Finance"
+   ],
+   "category": "Go-live",
+   "evidence": "Confirmed development",
+   "stage": "Live",
+   "announced": "2026-03-18",
+   "summary": "Carroll went live on Ellucian Student, HCM and Finance powered by Colleague after six difficult years with another vendor’s ERP.",
+   "sources": [
+    {
+     "url": "https://www.ellucian.com/newsroom/carroll-university-goes-live-ellucian-student-hcm-and-finance-unifying-core-technology",
+     "published": "2026-03-18",
+     "title": "Ellucian: Carroll goes live"
+    },
+    {
+     "url": "https://www.ellucian.com/customer-stories/carroll-university-modernizing-after-erp-setbacks",
+     "published": "2026-07-09",
+     "title": "Ellucian customer story: Carroll University"
+    }
+   ],
+   "currentEnv": "Another vendor’s ERP (replaced, not named)",
+   "targetEnv": "Ellucian Student, HCM and Finance powered by Colleague (SaaS)",
+   "timeline": "Live, announced 18 March 2026",
+   "partner": "",
+   "milestones": [],
+   "serviceFit": [
+    "Post-implementation support",
+    "Reporting and analytics"
+   ],
+   "notes": "",
+   "verified": "2026-12-28",
+   "createdAt": "2026-12-28T09:30:00.000Z",
+   "createdBy": "initial-research",
+   "updatedAt": "2026-12-28T09:30:00.000Z",
+   "history": {
+    "0-seed": {
+     "at": "2026-12-28T09:30:00.000Z",
+     "by": "initial-research",
+     "action": "created",
+     "note": "Read and recorded from the linked sources on 28 December 2026"
+    }
+   }
+  },
+  {
+   "id": "nicolet-college",
+   "institution": "Nicolet College",
+   "country": "United States",
+   "region": "Wisconsin",
+   "type": "2-year public",
+   "product": "Ellucian Student (base not stated)",
+   "areas": [
+    "Student",
+    "HCM",
+    "Finance"
+   ],
+   "category": "New platform selection",
+   "evidence": "Confirmed development",
+   "stage": "Status not stated",
+   "announced": "2026-03-06",
+   "summary": "Nicolet chose Ellucian for student, finance and HR after a move to another vendor stalled within weeks. The story reports early results but does not say whether every module is live.",
+   "sources": [
+    {
+     "url": "https://www.ellucian.com/customer-stories/nicolet-college-modernizing-stability-strategic-growth",
+     "published": "2026-03-06",
+     "title": "Ellucian customer story: Nicolet College"
+    }
+   ],
+   "currentEnv": "Previous system in use for more than ten years (not named)",
+   "targetEnv": "Ellucian student, finance and HR",
+   "timeline": "",
+   "partner": "Ellucian Services",
+   "milestones": [],
+   "serviceFit": [
+    "Post-implementation support",
+    "Change management and training"
+   ],
+   "notes": "",
+   "verified": "2026-12-28",
+   "createdAt": "2026-12-28T09:30:00.000Z",
+   "createdBy": "initial-research",
+   "updatedAt": "2026-12-28T09:30:00.000Z",
+   "history": {
+    "0-seed": {
+     "at": "2026-12-28T09:30:00.000Z",
+     "by": "initial-research",
+     "action": "created",
+     "note": "Read and recorded from the linked sources on 28 December 2026"
+    }
+   }
+  },
+  {
+   "id": "lubbock-christian-university",
+   "institution": "Lubbock Christian University",
+   "country": "United States",
+   "region": "Texas",
+   "type": "4-year private",
+   "product": "Colleague",
+   "areas": [
+    "Student",
+    "HCM",
+    "Finance"
+   ],
+   "category": "New platform selection",
+   "evidence": "Confirmed development",
+   "stage": "Implementation in progress",
+   "announced": "2026-02-20",
+   "summary": "LCU is implementing Ellucian Student powered by Colleague to replace separate systems. Early work covers the chart of accounts, Insights and Experience.",
+   "sources": [
+    {
+     "url": "https://www.ellucian.com/customer-stories/lcu-stability-relief-saas-modernization",
+     "published": "2026-02-20",
+     "title": "Ellucian customer story: Lubbock Christian University"
+    }
+   ],
+   "currentEnv": "Separate student, finance and HR systems (not named)",
+   "targetEnv": "Ellucian Student powered by Colleague (SaaS)",
+   "timeline": "",
+   "partner": "",
+   "milestones": [],
+   "serviceFit": [
+    "Data migration",
+    "Reporting and analytics",
+    "Change management and training"
+   ],
+   "notes": "",
+   "verified": "2026-12-28",
+   "createdAt": "2026-12-28T09:30:00.000Z",
+   "createdBy": "initial-research",
+   "updatedAt": "2026-12-28T09:30:00.000Z",
+   "history": {
+    "0-seed": {
+     "at": "2026-12-28T09:30:00.000Z",
+     "by": "initial-research",
+     "action": "created",
+     "note": "Read and recorded from the linked sources on 28 December 2026"
+    }
+   }
+  },
+  {
+   "id": "metropolitan-community-college-kansas-city",
+   "institution": "Metropolitan Community College (Kansas City)",
+   "country": "United States",
+   "region": "Missouri",
+   "type": "2-year public",
+   "product": "Other or not stated",
+   "areas": [],
+   "category": "Go-live",
+   "evidence": "Confirmed development",
+   "stage": "Live",
+   "announced": "2026-02-17",
+   "summary": "Named by Ellucian among its SaaS go-lives in 2025. Modules and base product are not stated.",
+   "sources": [
+    {
+     "url": "https://www.ellucian.com/newsroom/ellucian-achieves-record-saas-adoption-32-institutional-go-lives-2025",
+     "published": "2026-02-17",
+     "title": "Ellucian: 32 go-lives in 2025"
+    }
+   ],
+   "currentEnv": "",
+   "targetEnv": "",
+   "timeline": "Live in 2025",
+   "partner": "",
+   "milestones": [],
+   "serviceFit": [
+    "Post-implementation support"
+   ],
+   "notes": "",
+   "verified": "2026-12-28",
+   "createdAt": "2026-12-28T09:30:00.000Z",
+   "createdBy": "initial-research",
+   "updatedAt": "2026-12-28T09:30:00.000Z",
+   "history": {
+    "0-seed": {
+     "at": "2026-12-28T09:30:00.000Z",
+     "by": "initial-research",
+     "action": "created",
+     "note": "Read and recorded from the linked sources on 28 December 2026"
+    }
+   }
+  },
+  {
+   "id": "huston-tillotson-university",
+   "institution": "Huston-Tillotson University",
+   "country": "United States",
+   "region": "Texas",
+   "type": "4-year private",
+   "product": "Colleague",
+   "areas": [
+    "Student",
+    "Analytics"
+   ],
+   "category": "Go-live",
+   "evidence": "Confirmed development",
+   "stage": "Live",
+   "announced": "2026-02-17",
+   "summary": "The university selected Colleague SaaS with Insights in July 2024. Ellucian lists it among its 2025 go-lives.",
+   "sources": [
+    {
+     "url": "https://www.ellucian.com/newsroom/ellucian-achieves-record-saas-adoption-32-institutional-go-lives-2025",
+     "published": "2026-02-17",
+     "title": "Ellucian: 32 go-lives in 2025"
+    },
+    {
+     "url": "https://www.ellucian.com/newsroom/huston-tillotson-university-selects-ellucian-saas-platform-unify-operations-and-boost",
+     "published": "2024-07-29",
+     "title": "Ellucian: Huston-Tillotson selects Colleague"
+    }
+   ],
+   "currentEnv": "",
+   "targetEnv": "Colleague SaaS with Insights",
+   "timeline": "Live in 2025",
+   "partner": "",
+   "milestones": [],
+   "serviceFit": [
+    "Post-implementation support",
+    "Reporting and analytics"
+   ],
+   "notes": "",
+   "verified": "2026-12-28",
+   "createdAt": "2026-12-28T09:30:00.000Z",
+   "createdBy": "initial-research",
+   "updatedAt": "2026-12-28T09:30:00.000Z",
+   "history": {
+    "0-seed": {
+     "at": "2026-12-28T09:30:00.000Z",
+     "by": "initial-research",
+     "action": "created",
+     "note": "Read and recorded from the linked sources on 28 December 2026"
+    }
+   }
+  },
+  {
+   "id": "ellucian-former-anthology-sis-and-erp-customers",
+   "institution": "Ellucian: former Anthology SIS and ERP customers",
+   "country": "Not country-specific",
+   "region": "",
+   "type": "Vendor or partner",
+   "product": "Anthology SIS/ERP",
+   "areas": [
+    "Student",
+    "HCM",
+    "Finance"
+   ],
+   "category": "Market development",
+   "evidence": "Potential lead",
+   "stage": "Status not stated",
+   "announced": "2026-01-05",
+   "summary": "Ellucian completed its purchase of Anthology’s student and ERP business on 31 December 2025, adding more than 260 customers. It says it will keep supporting the existing systems. Later moves to Ellucian SaaS are possible, but nothing in the source confirms them. The customer count is worldwide.",
+   "sources": [
+    {
+     "url": "https://www.ellucian.com/newsroom/ellucian-completes-acquisition-anthologys-sis-and-erp-business",
+     "published": "2026-01-05",
+     "title": "Ellucian: Anthology acquisition completed"
+    }
+   ],
+   "currentEnv": "Anthology student and ERP systems",
+   "targetEnv": "",
+   "timeline": "",
+   "partner": "",
+   "milestones": [],
+   "serviceFit": [
+    "SaaS readiness assessment",
+    "Data migration"
+   ],
+   "notes": "",
+   "verified": "2026-12-28",
+   "createdAt": "2026-12-28T09:30:00.000Z",
+   "createdBy": "initial-research",
+   "updatedAt": "2026-12-28T09:30:00.000Z",
+   "history": {
+    "0-seed": {
+     "at": "2026-12-28T09:30:00.000Z",
+     "by": "initial-research",
+     "action": "created",
+     "note": "Read and recorded from the linked sources on 28 December 2026"
+    }
+   }
+  },
+  {
+   "id": "northern-new-mexico-college",
+   "institution": "Northern New Mexico College",
+   "country": "United States",
+   "region": "New Mexico",
+   "type": "4-year public",
+   "product": "Banner",
+   "areas": [
+    "Student"
+   ],
+   "category": "New platform selection",
+   "evidence": "Confirmed development",
+   "stage": "Selected, planning",
+   "announced": "2025-12-16",
+   "summary": "The college selected Ellucian Student powered by Banner. Ellucian says it is moving from a legacy provider. No later status was found.",
+   "sources": [
+    {
+     "url": "https://www.ellucian.com/newsroom/northern-new-mexico-college-selects-ellucian-student-modernize-technology-and-transform",
+     "published": "2025-12-16",
+     "title": "Ellucian: Northern New Mexico College"
+    }
+   ],
+   "currentEnv": "Legacy provider (not named)",
+   "targetEnv": "Ellucian Student powered by Banner (SaaS)",
+   "timeline": "",
+   "partner": "",
+   "milestones": [],
+   "serviceFit": [
+    "Implementation support",
+    "Data migration"
+   ],
+   "notes": "",
+   "verified": "2026-12-28",
+   "createdAt": "2026-12-28T09:30:00.000Z",
+   "createdBy": "initial-research",
+   "updatedAt": "2026-12-28T09:30:00.000Z",
+   "history": {
+    "0-seed": {
+     "at": "2026-12-28T09:30:00.000Z",
+     "by": "initial-research",
+     "action": "created",
+     "note": "Read and recorded from the linked sources on 28 December 2026"
+    }
+   }
+  },
+  {
+   "id": "pima-community-college",
+   "institution": "Pima Community College",
+   "country": "United States",
+   "region": "Arizona",
+   "type": "2-year public",
+   "product": "Banner",
+   "areas": [
+    "Student",
+    "HCM",
+    "Finance"
+   ],
+   "category": "New platform selection",
+   "evidence": "Confirmed development",
+   "stage": "Selected, planning",
+   "announced": "2025-11-17",
+   "summary": "Pima selected Ellucian Student, HCM and Finance powered by Banner, with Journey and Smart Plan, for more than 43,000 learners on six campuses. No go-live date is stated.",
+   "sources": [
+    {
+     "url": "https://www.ellucian.com/newsroom/pima-community-college-modernize-technology-operations-ellucian-student-hcm-and-finance",
+     "published": "2025-11-17",
+     "title": "Ellucian: Pima Community College"
+    }
+   ],
+   "currentEnv": "",
+   "targetEnv": "Ellucian Student, HCM and Finance powered by Banner (SaaS), with Journey and Smart Plan",
+   "timeline": "",
+   "partner": "",
+   "milestones": [],
+   "serviceFit": [
+    "Implementation support",
+    "Change management and training",
+    "Specialized staffing"
+   ],
+   "notes": "",
+   "verified": "2026-12-28",
+   "createdAt": "2026-12-28T09:30:00.000Z",
+   "createdBy": "initial-research",
+   "updatedAt": "2026-12-28T09:30:00.000Z",
+   "history": {
+    "0-seed": {
+     "at": "2026-12-28T09:30:00.000Z",
+     "by": "initial-research",
+     "action": "created",
+     "note": "Read and recorded from the linked sources on 28 December 2026"
+    }
+   }
+  },
+  {
+   "id": "north-central-state-college",
+   "institution": "North Central State College",
+   "country": "United States",
+   "region": "Ohio",
+   "type": "2-year public",
+   "product": "Colleague",
+   "areas": [
+    "Student",
+    "HCM",
+    "Finance"
+   ],
+   "category": "Go-live",
+   "evidence": "Confirmed development",
+   "stage": "Live",
+   "announced": "2025-11-13",
+   "summary": "The college is live on Ellucian Student, HCM and Finance powered by Colleague. Its CFO said it was next preparing to launch Ellucian Experience.",
+   "sources": [
+    {
+     "url": "https://www.ellucian.com/newsroom/north-central-state-college-goes-live-ellucian-student-hcm-and-finance-transforming-campus",
+     "published": "2025-11-13",
+     "title": "Ellucian: North Central State College goes live"
+    }
+   ],
+   "currentEnv": "",
+   "targetEnv": "Ellucian Student, HCM and Finance powered by Colleague (SaaS)",
+   "timeline": "Live, announced 13 November 2025. Experience was to follow.",
+   "partner": "",
+   "milestones": [],
+   "serviceFit": [
+    "Post-implementation support",
+    "Integration services"
+   ],
+   "notes": "",
+   "verified": "2026-12-28",
+   "createdAt": "2026-12-28T09:30:00.000Z",
+   "createdBy": "initial-research",
+   "updatedAt": "2026-12-28T09:30:00.000Z",
+   "history": {
+    "0-seed": {
+     "at": "2026-12-28T09:30:00.000Z",
+     "by": "initial-research",
+     "action": "created",
+     "note": "Read and recorded from the linked sources on 28 December 2026"
+    }
+   }
+  },
+  {
+   "id": "st-john-s-university",
+   "institution": "St. John’s University",
+   "country": "United States",
+   "region": "New York",
+   "type": "4-year private",
+   "product": "Banner",
+   "areas": [
+    "Student",
+    "HCM",
+    "Finance",
+    "Financial aid"
+   ],
+   "category": "Go-live",
+   "evidence": "Confirmed development",
+   "stage": "Live",
+   "announced": "2025-08-25",
+   "summary": "St. John’s moved student, finance, HR and financial aid to SaaS through Project Genesis. It retired nearly 800 customizations.",
+   "sources": [
+    {
+     "url": "https://www.ellucian.com/newsroom/st-johns-university-goes-live-ellucian-student",
+     "published": "2025-08-25",
+     "title": "Ellucian: St. John’s goes live"
+    },
+    {
+     "url": "https://www.ellucian.com/newsroom/ellucian-announces-2026-impact-award-winners",
+     "published": "2026-04-22",
+     "title": "Ellucian: 2026 Impact Awards"
+    }
+   ],
+   "currentEnv": "",
+   "targetEnv": "Ellucian Student powered by Banner (SaaS)",
+   "timeline": "Live, announced 25 August 2025",
+   "partner": "",
+   "milestones": [],
+   "serviceFit": [
+    "Post-implementation support"
+   ],
+   "notes": "",
+   "verified": "2026-12-28",
+   "createdAt": "2026-12-28T09:30:00.000Z",
+   "createdBy": "initial-research",
+   "updatedAt": "2026-12-28T09:30:00.000Z",
+   "history": {
+    "0-seed": {
+     "at": "2026-12-28T09:30:00.000Z",
+     "by": "initial-research",
+     "action": "created",
+     "note": "Read and recorded from the linked sources on 28 December 2026"
+    }
+   }
+  },
+  {
+   "id": "quinnipiac-university",
+   "institution": "Quinnipiac University",
+   "country": "United States",
+   "region": "Connecticut",
+   "type": "4-year private",
+   "product": "Colleague",
+   "areas": [
+    "Student"
+   ],
+   "category": "SaaS migration",
+   "evidence": "Confirmed development",
+   "stage": "Selected, planning",
+   "announced": "2025-06-04",
+   "summary": "Quinnipiac chose Ellucian Student powered by Colleague, with Journey, as its next student system. No later status was found.",
+   "sources": [
+    {
+     "url": "https://www.ellucian.com/newsroom/quinnipiac-university-adopts-ellucian-student-transform-student-information-system-and",
+     "published": "2025-06-04",
+     "title": "Ellucian: Quinnipiac adopts Ellucian Student"
+    }
+   ],
+   "currentEnv": "Existing Ellucian environment (customer for more than 34 years)",
+   "targetEnv": "Ellucian Student powered by Colleague (SaaS), with Journey",
+   "timeline": "",
+   "partner": "",
+   "milestones": [],
+   "serviceFit": [
+    "Implementation support",
+    "Testing"
+   ],
+   "notes": "",
+   "verified": "2026-12-28",
+   "createdAt": "2026-12-28T09:30:00.000Z",
+   "createdBy": "initial-research",
+   "updatedAt": "2026-12-28T09:30:00.000Z",
+   "history": {
+    "0-seed": {
+     "at": "2026-12-28T09:30:00.000Z",
+     "by": "initial-research",
+     "action": "created",
+     "note": "Read and recorded from the linked sources on 28 December 2026"
+    }
+   }
+  },
+  {
+   "id": "kansas-city-kansas-community-college",
+   "institution": "Kansas City Kansas Community College",
+   "country": "United States",
+   "region": "Kansas",
+   "type": "2-year public",
+   "product": "Colleague",
+   "areas": [
+    "Student",
+    "Analytics"
+   ],
+   "category": "SaaS migration",
+   "evidence": "Confirmed development",
+   "stage": "Selected, planning",
+   "announced": "2025-03-31",
+   "summary": "The college selected Colleague SaaS with Insights. No later status was found, so it may have moved on.",
+   "sources": [
+    {
+     "url": "https://www.ellucian.com/newsroom/kansas-city-kansas-community-college-chooses-ellucian-colleague-saas-enhance-technology",
+     "published": "2025-03-31",
+     "title": "Ellucian: KCKCC chooses Colleague SaaS"
+    }
+   ],
+   "currentEnv": "Existing Ellucian environment (customer for 18 years)",
+   "targetEnv": "Colleague SaaS with Insights",
+   "timeline": "",
+   "partner": "",
+   "milestones": [],
+   "serviceFit": [
+    "Implementation support",
+    "Reporting and analytics"
+   ],
+   "notes": "",
+   "verified": "2026-12-28",
+   "createdAt": "2026-12-28T09:30:00.000Z",
+   "createdBy": "initial-research",
+   "updatedAt": "2026-12-28T09:30:00.000Z",
+   "history": {
+    "0-seed": {
+     "at": "2026-12-28T09:30:00.000Z",
+     "by": "initial-research",
+     "action": "created",
+     "note": "Read and recorded from the linked sources on 28 December 2026"
+    }
+   }
+  },
+  {
+   "id": "houston-christian-university",
+   "institution": "Houston Christian University",
+   "country": "United States",
+   "region": "Texas",
+   "type": "4-year private",
+   "product": "Banner",
+   "areas": [
+    "Student",
+    "HCM",
+    "Finance"
+   ],
+   "category": "SaaS migration",
+   "evidence": "Confirmed development",
+   "stage": "Selected, planning",
+   "announced": "2024-10-29",
+   "summary": "The university chose to move its on-premises Banner and Degree Works to Ellucian SaaS. No later status was found, so the current stage needs checking.",
+   "sources": [
+    {
+     "url": "https://www.ellucian.com/newsroom/houston-christian-university-chooses-ellucian-saas-platform-scale-technology-operations",
+     "published": "2024-10-29",
+     "title": "Ellucian: Houston Christian University"
+    }
+   ],
+   "currentEnv": "Banner and Degree Works on premises",
+   "targetEnv": "Banner SaaS",
+   "timeline": "",
+   "partner": "",
+   "milestones": [],
+   "serviceFit": [
+    "SaaS readiness assessment",
+    "Post-implementation support"
+   ],
+   "notes": "",
+   "verified": "2026-12-28",
+   "createdAt": "2026-12-28T09:30:00.000Z",
+   "createdBy": "initial-research",
+   "updatedAt": "2026-12-28T09:30:00.000Z",
+   "history": {
+    "0-seed": {
+     "at": "2026-12-28T09:30:00.000Z",
+     "by": "initial-research",
+     "action": "created",
+     "note": "Read and recorded from the linked sources on 28 December 2026"
+    }
+   }
+  },
+  {
+   "id": "montgomery-college",
+   "institution": "Montgomery College",
+   "country": "United States",
+   "region": "Maryland",
+   "type": "2-year public",
+   "product": "Banner",
+   "areas": [
+    "Student",
+    "HCM",
+    "Finance"
+   ],
+   "category": "SaaS migration",
+   "evidence": "Confirmed development",
+   "stage": "Selected, planning",
+   "announced": "2024-05-14",
+   "summary": "The college, with more than 43,000 students, selected Banner SaaS with Experience and Insights. No later status was found on the pages checked, so the current stage needs checking.",
+   "sources": [
+    {
+     "url": "https://www.ellucian.com/newsroom/montgomery-college-selects-ellucian-banner-saas-support-enrollment-and-completion-goals",
+     "published": "2024-05-14",
+     "title": "Ellucian: Montgomery College selects Banner SaaS"
+    }
+   ],
+   "currentEnv": "",
+   "targetEnv": "Banner SaaS with Experience and Insights",
+   "timeline": "",
+   "partner": "",
+   "milestones": [],
+   "serviceFit": [
+    "SaaS readiness assessment",
+    "Integration services"
+   ],
+   "notes": "",
+   "verified": "2026-12-28",
+   "createdAt": "2026-12-28T09:30:00.000Z",
+   "createdBy": "initial-research",
+   "updatedAt": "2026-12-28T09:30:00.000Z",
+   "history": {
+    "0-seed": {
+     "at": "2026-12-28T09:30:00.000Z",
+     "by": "initial-research",
+     "action": "created",
+     "note": "Read and recorded from the linked sources on 28 December 2026"
+    }
+   }
+  },
+  {
+   "id": "indian-river-state-college",
+   "institution": "Indian River State College",
+   "country": "United States",
+   "region": "Florida",
+   "type": "2-year public",
+   "product": "Banner",
+   "areas": [
+    "Student",
+    "HCM",
+    "Finance"
+   ],
+   "category": "New platform selection",
+   "evidence": "Confirmed development",
+   "stage": "Selected, planning",
+   "announced": "2024-04-08",
+   "summary": "The college, a new Ellucian customer, selected Banner SaaS to replace its legacy platform. No later status was found, so the current stage needs checking.",
+   "sources": [
+    {
+     "url": "https://www.ellucian.com/newsroom/indian-river-state-college-modernizes-technology-systems-selection-ellucian-banner-saas",
+     "published": "2024-04-08",
+     "title": "Ellucian: Indian River State College"
+    }
+   ],
+   "currentEnv": "Legacy platform (not named)",
+   "targetEnv": "Banner SaaS",
+   "timeline": "",
+   "partner": "",
+   "milestones": [],
+   "serviceFit": [
+    "SaaS readiness assessment",
+    "Post-implementation support"
+   ],
+   "notes": "",
+   "verified": "2026-12-28",
+   "createdAt": "2026-12-28T09:30:00.000Z",
+   "createdBy": "initial-research",
+   "updatedAt": "2026-12-28T09:30:00.000Z",
+   "history": {
+    "0-seed": {
+     "at": "2026-12-28T09:30:00.000Z",
+     "by": "initial-research",
+     "action": "created",
+     "note": "Read and recorded from the linked sources on 28 December 2026"
+    }
+   }
+  },
+  {
+   "id": "colorado-school-of-mines",
+   "institution": "Colorado School of Mines",
+   "country": "United States",
+   "region": "Colorado",
+   "type": "4-year public",
+   "product": "Banner",
+   "areas": [
+    "Student"
+   ],
+   "category": "Go-live",
+   "evidence": "Confirmed development",
+   "stage": "Live",
+   "announced": "2024-11-25",
+   "summary": "Mines is live on the Banner SaaS student system and has since added automation and Smart Plan.",
+   "sources": [
+    {
+     "url": "https://www.ellucian.com/newsroom/colorado-school-mines-now-live-ellucian-saas-student-information-system",
+     "published": "2024-11-25",
+     "title": "Ellucian: Colorado School of Mines now live"
+    },
+    {
+     "url": "https://www.ellucian.com/customer-stories/colorado-school-mines-maintenance-mindset-ai-driven-momentum",
+     "published": "2026-10-27",
+     "title": "Ellucian customer story: Colorado School of Mines"
+    }
+   ],
+   "currentEnv": "On-premises infrastructure (replaced)",
+   "targetEnv": "Ellucian Student powered by Banner (SaaS)",
+   "timeline": "Live, announced 25 November 2024",
+   "partner": "",
+   "milestones": [],
+   "serviceFit": [
+    "Post-implementation support"
+   ],
+   "notes": "",
+   "verified": "2026-12-28",
+   "createdAt": "2026-12-28T09:30:00.000Z",
+   "createdBy": "initial-research",
+   "updatedAt": "2026-12-28T09:30:00.000Z",
+   "history": {
+    "0-seed": {
+     "at": "2026-12-28T09:30:00.000Z",
+     "by": "initial-research",
+     "action": "created",
+     "note": "Read and recorded from the linked sources on 28 December 2026"
+    }
+   }
+  },
+  {
+   "id": "mcgill-university",
+   "institution": "McGill University",
+   "country": "Canada",
+   "region": "Quebec",
+   "type": "4-year public",
+   "product": "Banner",
+   "areas": [
+    "Student",
+    "Finance",
+    "Financial aid"
+   ],
+   "category": "On-premises modernization",
+   "evidence": "Confirmed development",
+   "stage": "Status not stated",
+   "announced": "2026-10-30",
+   "summary": "McGill closed its old Banner forms on 30 October 2026 and moved all staff to Banner 9 Admin Pages, as part of an ongoing ERP modernization. It then upgraded Banner and Minerva in November. The pages checked do not mention a move to Ellucian SaaS.",
+   "sources": [
+    {
+     "url": "https://www.mcgill.ca/banner/article/inb-forms-have-officially-closed-new-chapter-banner-mcgill",
+     "title": "McGill: INB Forms have officially closed",
+     "published": "2026-10-30"
+    },
+    {
+     "url": "https://www.mcgill.ca/banner/banner-news",
+     "title": "McGill: Banner news",
+     "published": ""
+    },
+    {
+     "url": "https://www.mcgill.ca/it/channels/news/update-upgrade-banner-minerva-and-appenhancer-successfully-completed-375611",
+     "title": "McGill IT: Banner and Minerva upgrade completed",
+     "published": "2026-11-11"
+    }
+   ],
+   "currentEnv": "Banner 9 with Minerva self-service and AppEnhancer",
+   "targetEnv": "Not stated",
+   "timeline": "Banner 9 Admin Pages move finished on 30 October 2026. The wider ERP modernization is ongoing.",
+   "partner": "",
+   "milestones": [],
+   "serviceFit": [
+    "SaaS readiness assessment",
+    "Integration services",
+    "Change management and training"
+   ],
+   "notes": "",
+   "verified": "2026-12-28",
+   "createdAt": "2026-12-28T09:30:00.000Z",
+   "createdBy": "initial-research",
+   "updatedAt": "2026-12-28T09:30:00.000Z",
+   "history": {
+    "0-seed": {
+     "at": "2026-12-28T09:30:00.000Z",
+     "by": "initial-research",
+     "action": "created",
+     "note": "Read and recorded from the linked sources on 28 December 2026"
+    }
+   }
+  },
+  {
+   "id": "interuniversity-services-inc-atlantic-canada",
+   "institution": "Interuniversity Services Inc. (Atlantic Canada)",
+   "country": "Canada",
+   "region": "Nova Scotia",
+   "type": "System or consortium",
+   "product": "Other or not stated",
+   "areas": [],
+   "category": "Partnership or consortium",
+   "evidence": "Potential lead",
+   "stage": "Exploring or assessing",
+   "announced": "2024-06-24",
+   "summary": "ISI, which buys on behalf of 19 universities and colleges, signed a five-year agreement with Ellucian in June 2024 that includes support for SaaS modernization. The agreement is confirmed, but no member’s migration is named, so this is a lead. ISI says it advertises its procurement on provincial tendering sites.",
+   "sources": [
+    {
+     "url": "https://www.ellucian.com/newsroom/ellucian-partners-interuniversity-services-inc-accelerate-digital-transformation-higher",
+     "published": "2024-06-24",
+     "title": "Ellucian: Partnership with ISI"
+    },
+    {
+     "url": "https://interuniversity.ns.ca/",
+     "title": "Interuniversity Services Inc.",
+     "published": ""
+    }
+   ],
+   "currentEnv": "",
+   "targetEnv": "Ellucian SaaS (stated aim of the agreement)",
+   "timeline": "Five-year agreement announced in June 2024",
+   "partner": "",
+   "milestones": [
+    {
+     "date": "2029-06",
+     "label": "Five years since the agreement was announced (calculated, not a published end date)",
+     "kind": "Milestone"
+    }
+   ],
+   "serviceFit": [
+    "SaaS readiness assessment",
+    "Change management and training"
+   ],
+   "notes": "",
+   "verified": "2026-12-28",
+   "createdAt": "2026-12-28T09:30:00.000Z",
+   "createdBy": "initial-research",
+   "updatedAt": "2026-12-28T09:30:00.000Z",
+   "history": {
+    "0-seed": {
+     "at": "2026-12-28T09:30:00.000Z",
+     "by": "initial-research",
+     "action": "created",
+     "note": "Read and recorded from the linked sources on 28 December 2026"
+    }
+   }
+  },
+  {
+   "id": "saskatchewan-indian-institute-of-technologies",
+   "institution": "Saskatchewan Indian Institute of Technologies",
+   "country": "Canada",
+   "region": "Saskatchewan",
+   "type": "Other",
+   "product": "Other or not stated",
+   "areas": [],
+   "category": "Go-live",
+   "evidence": "Confirmed development",
+   "stage": "Live",
+   "announced": "2025-02-19",
+   "summary": "Named by Ellucian among its SaaS go-lives in 2024. Modules and base product are not stated.",
+   "sources": [
+    {
+     "url": "https://www.ellucian.com/newsroom/record-number-higher-education-institutions-go-live-ellucian-saas-sis-and-erp-solutions",
+     "published": "2025-02-19",
+     "title": "Ellucian: 30 go-lives in 2024"
+    }
+   ],
+   "currentEnv": "",
+   "targetEnv": "",
+   "timeline": "Live in 2024",
+   "partner": "",
+   "milestones": [],
+   "serviceFit": [
+    "Post-implementation support"
+   ],
+   "notes": "",
+   "verified": "2026-12-28",
+   "createdAt": "2026-12-28T09:30:00.000Z",
+   "createdBy": "initial-research",
+   "updatedAt": "2026-12-28T09:30:00.000Z",
+   "history": {
+    "0-seed": {
+     "at": "2026-12-28T09:30:00.000Z",
+     "by": "initial-research",
+     "action": "created",
+     "note": "Read and recorded from the linked sources on 28 December 2026"
+    }
+   }
+  }
+ ],
+ "opportunities": [
+  {
+   "id": "opp-george-washington-university",
+   "title": "Integration conversion and migration testing",
+   "services": [
+    "Integration services",
+    "Data migration",
+    "Testing"
+   ],
+   "requirements": "Extra capacity for converting integrations, reports and extensions, and for repeated mock data migrations.",
+   "staffing": "Banner integration developers, data migration analysts and test leads.",
+   "nextAction": "Ask Ellucian’s account team whether GW’s remaining integration and testing work is open to partners.",
+   "notes": "Basis: GW’s project page shows work continuing in late 2026, past the 12 to 24 months first planned.",
+   "devId": "george-washington-university",
+   "institution": "George Washington University",
+   "country": "United States",
+   "product": "Banner",
+   "stage": "Identified",
+   "owner": "",
+   "relOwner": "",
+   "stakeholders": "",
+   "value": null,
+   "currency": "USD",
+   "probability": null,
+   "booking": null,
+   "followUp": "",
+   "leadership": false,
+   "createdAt": "2026-12-28T09:30:00.000Z",
+   "createdBy": "initial-research",
+   "updatedAt": "2026-12-28T09:30:00.000Z",
+   "history": {
+    "0-seed": {
+     "at": "2026-12-28T09:30:00.000Z",
+     "by": "initial-research",
+     "action": "created",
+     "note": "Suggested during initial research. The institution has not been contacted."
+    }
+   }
+  },
+  {
+   "id": "opp-university-of-mississippi",
+   "title": "Banner integrations and support after go-live",
+   "services": [
+    "Integration services",
+    "Post-implementation support",
+    "Reporting and analytics"
+   ],
+   "requirements": "Banner to Workday finance integration ahead of 1 July 2027, and tuning after the first term on Banner.",
+   "staffing": "Integration developers and functional analysts for Banner Student.",
+   "nextAction": "Review the public Encompass integration timeline and find the programme contact for partner work.",
+   "notes": "Basis: the Encompass site says integrations run through January 2028.",
+   "devId": "university-of-mississippi",
+   "institution": "University of Mississippi",
+   "country": "United States",
+   "product": "Banner",
+   "stage": "Identified",
+   "owner": "",
+   "relOwner": "",
+   "stakeholders": "",
+   "value": null,
+   "currency": "USD",
+   "probability": null,
+   "booking": null,
+   "followUp": "",
+   "leadership": false,
+   "createdAt": "2026-12-28T09:30:00.000Z",
+   "createdBy": "initial-research",
+   "updatedAt": "2026-12-28T09:30:00.000Z",
+   "history": {
+    "0-seed": {
+     "at": "2026-12-28T09:30:00.000Z",
+     "by": "initial-research",
+     "action": "created",
+     "note": "Suggested during initial research. The institution has not been contacted."
+    }
+   }
+  },
+  {
+   "id": "opp-lewis-university",
+   "title": "Project Tailwind change management and integration",
+   "services": [
+    "Change management and training",
+    "Integration services",
+    "Testing"
+   ],
+   "requirements": "Support for a new university-wide programme moving from on-premises systems to SaaS.",
+   "staffing": "",
+   "nextAction": "Ask Ellucian how Project Tailwind will be staffed before planning finishes.",
+   "notes": "Basis: announced on 30 September 2026. The CIO is quoted as seeing Ellucian as the trusted advisor, so approach through Ellucian.",
+   "devId": "lewis-university",
+   "institution": "Lewis University",
+   "country": "United States",
+   "product": "Ellucian Student (base not stated)",
+   "stage": "Identified",
+   "owner": "",
+   "relOwner": "",
+   "stakeholders": "",
+   "value": null,
+   "currency": "USD",
+   "probability": null,
+   "booking": null,
+   "followUp": "",
+   "leadership": false,
+   "createdAt": "2026-12-28T09:30:00.000Z",
+   "createdBy": "initial-research",
+   "updatedAt": "2026-12-28T09:30:00.000Z",
+   "history": {
+    "0-seed": {
+     "at": "2026-12-28T09:30:00.000Z",
+     "by": "initial-research",
+     "action": "created",
+     "note": "Suggested during initial research. The institution has not been contacted."
+    }
+   }
+  },
+  {
+   "id": "opp-pima-community-college",
+   "title": "Banner SaaS implementation support across six campuses",
+   "services": [
+    "Implementation support",
+    "Change management and training",
+    "Specialized staffing"
+   ],
+   "requirements": "Student, HCM and Finance together across six campuses, plus training for a large staff.",
+   "staffing": "Functional consultants for Banner Student, HCM and Finance.",
+   "nextAction": "Confirm the project stage and check the college’s procurement page for related notices.",
+   "notes": "Basis: selection announced in November 2025. The current stage is not known.",
+   "devId": "pima-community-college",
+   "institution": "Pima Community College",
+   "country": "United States",
+   "product": "Banner",
+   "stage": "Identified",
+   "owner": "",
+   "relOwner": "",
+   "stakeholders": "",
+   "value": null,
+   "currency": "USD",
+   "probability": null,
+   "booking": null,
+   "followUp": "",
+   "leadership": false,
+   "createdAt": "2026-12-28T09:30:00.000Z",
+   "createdBy": "initial-research",
+   "updatedAt": "2026-12-28T09:30:00.000Z",
+   "history": {
+    "0-seed": {
+     "at": "2026-12-28T09:30:00.000Z",
+     "by": "initial-research",
+     "action": "created",
+     "note": "Suggested during initial research. The institution has not been contacted."
+    }
+   }
+  },
+  {
+   "id": "opp-excelsior-university",
+   "title": "Data migration from a homegrown student system",
+   "services": [
+    "Data migration",
+    "Testing",
+    "Specialized staffing"
+   ],
+   "requirements": "Conversion of 24 years of records from a system built in house, with testing.",
+   "staffing": "Data migration analysts and temporary cover for staff who know the old system.",
+   "nextAction": "Find out how far data conversion has progressed since May 2026.",
+   "notes": "Basis: Ellucian’s story names staffing risk and reliance on institutional knowledge as reasons for the change.",
+   "devId": "excelsior-university",
+   "institution": "Excelsior University",
+   "country": "United States",
+   "product": "Banner",
+   "stage": "Identified",
+   "owner": "",
+   "relOwner": "",
+   "stakeholders": "",
+   "value": null,
+   "currency": "USD",
+   "probability": null,
+   "booking": null,
+   "followUp": "",
+   "leadership": false,
+   "createdAt": "2026-12-28T09:30:00.000Z",
+   "createdBy": "initial-research",
+   "updatedAt": "2026-12-28T09:30:00.000Z",
+   "history": {
+    "0-seed": {
+     "at": "2026-12-28T09:30:00.000Z",
+     "by": "initial-research",
+     "action": "created",
+     "note": "Suggested during initial research. The institution has not been contacted."
+    }
+   }
+  },
+  {
+   "id": "opp-east-tennessee-state-university",
+   "title": "Phased Banner SaaS implementation support",
+   "services": [
+    "Implementation support",
+    "Change management and training",
+    "Testing"
+   ],
+   "requirements": "Support for a phased student system move, including financial aid and advising.",
+   "staffing": "",
+   "nextAction": "Confirm the phase plan, and identify the two other Tennessee universities Ellucian mentions.",
+   "notes": "Basis: selection announced in March 2026.",
+   "devId": "east-tennessee-state-university",
+   "institution": "East Tennessee State University",
+   "country": "United States",
+   "product": "Banner",
+   "stage": "Identified",
+   "owner": "",
+   "relOwner": "",
+   "stakeholders": "",
+   "value": null,
+   "currency": "USD",
+   "probability": null,
+   "booking": null,
+   "followUp": "",
+   "leadership": false,
+   "createdAt": "2026-12-28T09:30:00.000Z",
+   "createdBy": "initial-research",
+   "updatedAt": "2026-12-28T09:30:00.000Z",
+   "history": {
+    "0-seed": {
+     "at": "2026-12-28T09:30:00.000Z",
+     "by": "initial-research",
+     "action": "created",
+     "note": "Suggested during initial research. The institution has not been contacted."
+    }
+   }
+  },
+  {
+   "id": "opp-southern-connecticut-state-university",
+   "title": "Process redesign, training and testing",
+   "services": [
+    "Change management and training",
+    "Testing",
+    "Implementation support"
+   ],
+   "requirements": "Redesign of paper-based administrative processes, with training and test support.",
+   "staffing": "",
+   "nextAction": "Confirm the timeline, and whether other Connecticut state institutions are involved.",
+   "notes": "Basis: the November 2026 story describes the redesign as under way.",
+   "devId": "southern-connecticut-state-university",
+   "institution": "Southern Connecticut State University",
+   "country": "United States",
+   "product": "Banner",
+   "stage": "Identified",
+   "owner": "",
+   "relOwner": "",
+   "stakeholders": "",
+   "value": null,
+   "currency": "USD",
+   "probability": null,
+   "booking": null,
+   "followUp": "",
+   "leadership": false,
+   "createdAt": "2026-12-28T09:30:00.000Z",
+   "createdBy": "initial-research",
+   "updatedAt": "2026-12-28T09:30:00.000Z",
+   "history": {
+    "0-seed": {
+     "at": "2026-12-28T09:30:00.000Z",
+     "by": "initial-research",
+     "action": "created",
+     "note": "Suggested during initial research. The institution has not been contacted."
+    }
+   }
+  },
+  {
+   "id": "opp-mcgill-university",
+   "title": "SaaS readiness assessment",
+   "services": [
+    "SaaS readiness assessment",
+    "Integration services"
+   ],
+   "requirements": "Assessment of integrations and customizations now that Banner 9 Admin Pages are in use.",
+   "staffing": "",
+   "nextAction": "Find out what the ERP modernization programme plans next and who leads it.",
+   "notes": "Basis: McGill calls its ERP modernization ongoing. It has not announced a SaaS move.",
+   "devId": "mcgill-university",
+   "institution": "McGill University",
+   "country": "Canada",
+   "product": "Banner",
+   "stage": "Identified",
+   "owner": "",
+   "relOwner": "",
+   "stakeholders": "",
+   "value": null,
+   "currency": "CAD",
+   "probability": null,
+   "booking": null,
+   "followUp": "",
+   "leadership": false,
+   "createdAt": "2026-12-28T09:30:00.000Z",
+   "createdBy": "initial-research",
+   "updatedAt": "2026-12-28T09:30:00.000Z",
+   "history": {
+    "0-seed": {
+     "at": "2026-12-28T09:30:00.000Z",
+     "by": "initial-research",
+     "action": "created",
+     "note": "Suggested during initial research. The institution has not been contacted."
+    }
+   }
+  },
+  {
+   "id": "opp-interuniversity-services-inc-atlantic-canada",
+   "title": "Consortium SaaS readiness offer",
+   "services": [
+    "SaaS readiness assessment",
+    "Change management and training"
+   ],
+   "requirements": "A shared readiness assessment that member institutions could use before a SaaS decision.",
+   "staffing": "",
+   "nextAction": "Watch the Atlantic provinces’ tender sites, and ask Ellucian which members run Banner or Colleague.",
+   "notes": "Basis: the 2024 agreement supports SaaS modernization for members, but names no projects.",
+   "devId": "interuniversity-services-inc-atlantic-canada",
+   "institution": "Interuniversity Services Inc. (Atlantic Canada)",
+   "country": "Canada",
+   "product": "Other or not stated",
+   "stage": "Identified",
+   "owner": "",
+   "relOwner": "",
+   "stakeholders": "",
+   "value": null,
+   "currency": "CAD",
+   "probability": null,
+   "booking": null,
+   "followUp": "",
+   "leadership": false,
+   "createdAt": "2026-12-28T09:30:00.000Z",
+   "createdBy": "initial-research",
+   "updatedAt": "2026-12-28T09:30:00.000Z",
+   "history": {
+    "0-seed": {
+     "at": "2026-12-28T09:30:00.000Z",
+     "by": "initial-research",
+     "action": "created",
+     "note": "Suggested during initial research. The institution has not been contacted."
+    }
+   }
+  }
+ ],
+ "proposals": [],
+ "reviews": [],
+ "briefs": []
+}

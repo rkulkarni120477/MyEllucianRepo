@@ -1,0 +1,6 @@
+.radar.sqlite*
+.ellucian_radar.sqlite*
+__pycache__/
+.venv/
+node_modules/
+frontend/dist/
